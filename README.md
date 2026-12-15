@@ -1,0 +1,72 @@
+# Customer Eval Build
+
+Build and evaluate **Microsoft Agent 365** in a dev/test tenant. This repository is a complete, customer-facing guide in two parts:
+
+- **Setup:** everything to build the environment: prerequisites, a landing zone that receives all five Agent 365 data planes, an agent created with its own Entra identity and no stored secret, and the Entra, Purview and Defender controls around it.
+- **Evaluation:** a 30-day plan, step-by-step guides for each use case and gate, and templates for the scorecard and readout.
+
+Every guide comes with the source files it needs (scripts, config examples, sample data), **prompts for Microsoft Scout** so an AI agent can do the work while you approve the sign-ins, **manual instructions** you can follow yourself, and **links to the Microsoft documentation** behind each step.
+
+> Use a dev/test tenant and synthetic data only. These are evaluation aids, not production guidance. Several features are in Preview, so names, tables and requirements can change.
+
+---
+
+## Where to start
+
+| If you want to... | Go to |
+|---|---|
+| Check licences, roles, tools and devices | [`Setup/Prerequisites`](Setup/Prerequisites/README.md) |
+| Build the environment, in order | [`Setup`](Setup/README.md) |
+| Understand and ingest the five Agent 365 data planes | [`Ingesting_Agent365_Data`](Ingesting_Agent365_Data/README.md) |
+| Plan and run the evaluation | [`Eval`](Eval/README.md) and the [30-day plan](Eval/30-Day-Plan/README.md) |
+
+## Recommended order
+
+1. **Prerequisites.** [Prerequisites and readiness](Setup/Prerequisites/README.md): tenant, licences, roles, tools, devices.
+2. **Ingest the data.** [Ingesting Agent 365 data](Ingesting_Agent365_Data/README.md): read the data planes reference, then build the Reference Control Plane and the observability plane.
+3. **Create an agent and put controls around it.** [Setup](Setup/README.md) steps 2 to 7: LangGraph agent on EKS, Global Secure Access MCP firewall, Purview DLP for Microsoft 365 Copilot, Defender runtime protection, and the optional local-agent and SOC extensions.
+4. **Evaluate.** [Evaluation guidance](Eval/README.md): the 30-day plan, the use-case guides, gate reviews and templates.
+
+Start the long-lead items on Day 1: Purview labels can take up to a day to propagate, the Purview audit feed up to 12 hours, and the first Entra records can take hours.
+
+## What is in the repository
+
+| Folder | What it is |
+|---|---|
+| [`Setup/`](Setup/README.md) | Prerequisites and the build guides: [LangGraph agent on EKS](Setup/langgraph-agent365-kubernetes-demo/README.md), [GSA MCP firewall](Setup/gsa-mcp-firewall-demo/README.md), [Purview DLP for Copilot](Setup/purview-copilot-dlp-demo/README.md), [Claude Code + Defender](Setup/claude-code-defender-demo/README.md), [local agent + MCP firewall](Setup/claude-codelocal-agent/README.md) and [Microsoft Perception](Setup/microsoft-perception-demo/README.md) |
+| [`Ingesting_Agent365_Data/`](Ingesting_Agent365_Data/README.md) | The [data planes reference](Ingesting_Agent365_Data/data-planes-reference/README.md), the [observability build](Ingesting_Agent365_Data/plane-2-observability-build/README.md) and the [Reference Control Plane](Ingesting_Agent365_Data/reference-control-plane/README.md) (landing zone, live viewer, correlation, action broker) |
+| [`Eval/`](Eval/README.md) | The [30-day plan](Eval/30-Day-Plan/README.md), the [use-case and gate guides](Eval/Guides/README.md) and the [templates](Eval/Templates/Scorecard.md) |
+
+## Three ways to use this repository
+
+**1. With Microsoft Scout (the easy way).** Every guide has a `PROMPTS.md` next to it: copy-paste prompts for **Microsoft Scout** (or any AI agent that can run commands and use a browser) so it does the work while you approve the sign-ins.
+
+1. Get this repository onto the machine Scout runs on (clone it, or download the ZIP) so Scout can read the guides and the scripts the prompts refer to.
+2. Open the `PROMPTS.md` for your guide. Replace every placeholder (`<ANGLE_BRACKETS>` or `[BRACKETS]`) with your own values.
+3. Paste the context block or one-shot prompt into a new Scout chat. Use the stage prompts to go one stage at a time, or to repeat a single stage later.
+4. Stay in the loop for **sign-ins, MFA approvals, the Defender portal step**, and anything that grants a permission, costs money or deletes. The prompts tell Scout to stop and ask.
+
+**2. Manually.** Every guide has a `README.md` with prerequisites, numbered steps, the expected result of each step and a troubleshooting table. Replace every `<PLACEHOLDER>` with your own values, follow the Parts in order and use the verification steps to check each one worked before moving on.
+
+**3. With Microsoft documentation.** Every guide lists the Microsoft Learn pages behind its steps at the top. Start with the [Microsoft Agent 365 overview](https://learn.microsoft.com/en-us/microsoft-agent-365/overview) and [Preview Agent 365 features through the Frontier program](https://learn.microsoft.com/en-us/microsoft-agent-365/frontier).
+
+**Ground rules:** use a dev/test tenant, never paste secrets into the chat, and ask Scout to show real command output as evidence.
+
+---
+
+## Good to know
+
+- **Evaluation aids, not production guidance.** They show data flowing, controls working and a plan running, not a hardened reference design.
+- **Several features are in Preview.** Behaviour, names, tables and requirements can change. Findings are observations from a November and December 2026 test tenant, so re-check them.
+- **Only use them where you are authorised to test.** Several guides deliberately use strings or traffic that look like attacks, create resources, grant read-only roles and create an Entra diagnostic setting.
+- **All data is synthetic.** No customer data is used or needed.
+- **No secrets are stored here.** The hosted viewer reads with a managed identity and the EKS agent holds no secret. Keys in the samples are placeholders. `config.ps1`, probe secret files and local configs are git-ignored.
+- **The scripts were assembled from commands that ran in a live tenant** and were parse-checked, but they have not all been run end to end from an empty subscription. The guides say so, and tell you where to expect friction.
+- **Cost.** Event Hubs Standard runs about $1 a day plus ingress, the viewer's App Service about $13 a month, and the EKS cluster about $0.26 an hour while it exists. Defender Device tables can be the real cost driver at scale. Each guide has a tear-down or delete section.
+- **No warranty and no official support.** Check the product documentation if something behaves differently from a guide.
+
+## Licence
+
+[MIT](LICENSE). Use, copy and adapt freely.
+
+*Last updated 15 December 2026.*
