@@ -1,8 +1,24 @@
-# Guide 01: Agent 365 information flowing into your control plane
+# Guide 01 (optional): Control plane integration
 
 This guide covers use case 1 of the evaluation: prove that the five Agent 365 data planes can be delivered into a landing zone you control, show which platform keeps which responsibility, and run the end-to-end loop of approve, apply policy, detect risk and block. During the evaluation the landing zone is the Reference Control Plane, built in a dev/test tenant. The same feeds are later pointed at your own registry, enforcement and user-facing platforms. Everything here uses a dev/test tenant and synthetic data. Several of the features involved are in Preview, so names, tables and behavior can change.
 
-Plan reference: Use case 1, success criteria SC-1, SC-2, SC-3, SC-9 (write-back, completed in [Guide 03](03-Containment-Drills.md)) and SC-11, plan days 1 to 7 (turn on the feeds), 13 to 14 (registry and identity data), 18 (write-back), 22 to 26 (correlation and responsibility map). See the [30-day plan](../30-Day-Plan/README.md).
+Plan reference: Use case 1 (Optional track), success criteria SC-1, SC-2, SC-3, SC-9 (write-back, completed in the Optional track section of [Guide 03](03-Containment-Drills.md)) and SC-11, plan days 1 to 7 (turn on the feeds), 13 to 14 (registry and identity data), 18 (write-back), 22 to 26 (correlation and responsibility map). See the [30-day plan](../30-Day-Plan/README.md).
+
+## When to do this guide
+
+This guide is the Optional track. The Core path of the evaluation (use cases 2, 3 and 4, scored on SC-4 to SC-8, SC-10 and SC-12 to SC-16) evaluates Agent 365 natively in the Microsoft portals and does not need anything built here.
+
+Do this guide only if one of these applies:
+
+- Agent 365 information must flow into your own platforms (registry and approval, enforcement, user-facing), and you want to prove the export paths, schema and latency.
+- You want to follow one transaction across five records and measure the join (SC-3).
+- You want commands sent back from a control plane through an approval step (SC-9).
+
+If it is skipped:
+
+- SC-1, SC-2, SC-3, SC-9 and SC-11 are marked "Not in scope" in the [Scorecard](../Templates/Scorecard.md). They are not failed.
+- The responsibility map, the effort log and drill S3 are not needed. The Responsibility-Map and Effort-Log templates are optional.
+- Nothing else in the evaluation depends on this guide. The Core path of [Guide 02](02-Discovery-and-Shadow-AI.md), [Guide 03](03-Containment-Drills.md) and [Guide 04](04-Data-Security-Purview.md) works without it, and the gates in [Guide 05](05-Gate-Reviews.md) have separate Core and Optional track checklists.
 
 ## Before you start
 
@@ -33,7 +49,7 @@ Roles and licensing:
 | 4 Purview | What data was involved and which audit record is kept? | Office 365 Management Activity API (polled) | Compliance adapter |
 | 5 Agent 365 registry | What exists and who owns it? | Microsoft Graph (polled) | Inventory adapter |
 
-Each plane keeps its own records. Nothing is merged or de-duplicated early. Start the Entra diagnostic setting at least a day before Gate 1, because a new setting can take hours to deliver its first record.
+Each plane keeps its own records. Nothing is merged or de-duplicated early. Start the Entra diagnostic setting at least a day before Gate 1 (Optional track), because a new setting can take hours to deliver its first record. The same data is available natively in the Microsoft portals (Entra admin center, Microsoft 365 admin center, Defender portal, Purview portal), which is what the Core path uses; this guide is about exporting it to a landing zone you own.
 
 ## Three ways to do this
 
@@ -92,7 +108,7 @@ that is not granted, name the role and stop. Do not retry a failing call more th
 6. Smoke test: run one scripted transaction with the SDK test agent exactly as in Stage C (`python agent.py --turns 3 --session rcp-tx-001` from `sdk-agent`, with the environment variables listed there). Open Agent coverage for that agent ID and record, per plane, the fields, identifiers and delay.
 7. Trigger one Defender detection with the test string from the Defender guide, Part 7, and confirm the `DeviceEvents` record with `ActionType = AntivirusDetection` arrives in the hub.
 8. Registry read path: in the viewer, read the registry tile. Record the HTTP status of `agentRegistry` and the count of packages from `/beta/copilot/admin/catalog/packages`.
-9. Approve, apply policy, detect risk, block: deploy the broker (Part 5b, `.\40-deploy-broker.ps1`) and follow [Guide 03](03-Containment-Drills.md) for the drills. Record each command as propose, approve, execute, read back.
+9. Approve, apply policy, detect risk, block: deploy the broker (Part 5b, `.\40-deploy-broker.ps1`) and follow the Optional track section of [Guide 03](03-Containment-Drills.md) for the drills. Record each command as propose, approve, execute, read back.
 10. Correlation (plan days 22 to 23): run 20 scripted transactions with `sdk-agent\run-transactions.py` and read the Transactions view, as in [Stage D](../../Ingesting_Agent365_Data/reference-control-plane/STAGE-D.md).
 11. Complete [Responsibility-Map.md](../Templates/Responsibility-Map.md) and keep [Effort-Log.md](../Templates/Effort-Log.md) up to date from day 1.
 
@@ -122,6 +138,8 @@ that is not granted, name the role and stop. Do not retry a failing call more th
 | Hours, configuration versus code, custom adapters | [Effort-Log.md](../Templates/Effort-Log.md) | SC-11 |
 
 ## Pass / fail guidance
+
+All five criteria in this guide belong to the Optional track. If the track is not run, the status is Not in scope, not Not met.
 
 | Criterion | Met | Not met | Open |
 |---|---|---|---|

@@ -24,6 +24,8 @@ About us:
 - Hard requirement: Agent 365 information must flow into those platforms, with no extra engineering.
 - Our change calendar and freeze dates: <DATES>.
 - What we already have: <AZURE_SUBSCRIPTION_YES_NO>, <AWS_ACCOUNT_YES_NO>, <GSA_LICENSING_YES_NO>, <COPILOT_LICENSES_YES_NO>.
+- Track: <CORE_ONLY_OR_CORE_PLUS_OPTIONAL_TRACK>. Core evaluates Agent 365 natively in the Microsoft portals. The Optional track
+  builds a landing zone and proves the data flows into our own platforms (use case 1, SC-1, SC-2, SC-3, SC-9, SC-11).
 
 Rules: ask before sending or sharing anything; save emails as drafts; mark anything you cannot find as "Open".
 Acknowledge, then wait for my next prompt.
@@ -37,14 +39,16 @@ Acknowledge, then wait for my next prompt.
 
 ```text
 Copy Eval\30-Day-Plan\README.md to my-plan.md (do not edit the template). Replace the bracketed roles with our platforms and our
-real owners where I give them, adjust the day numbers around our change calendar, and keep every success criterion. List every
-place you changed a target or an owner in a table at the end.
+real owners where I give them, adjust the day numbers around our change calendar, and keep every success criterion. If we are
+running Core only, remove the Optional rows from the day tables and mark SC-1, SC-2, SC-3, SC-9 and SC-11 "Not in scope".
+List every place you changed a target or an owner in a table at the end.
 ```
 
 ### Prepare the working session
 
 ```text
-Write a one-page agenda and a one-page responsibility-map template for the working session in Phase 0 item 0.1. Start from
+Write a one-page agenda for the working session in Phase 0 item 0.1. If we are running the Optional track, also write a one-page
+responsibility-map template, starting from
 Eval\Templates\Responsibility-Map.md. The map has one row per capability (registry, approval, identity, policy, enforcement,
 monitoring, reporting) and columns "Agent 365 provides", "our platform keeps", "interface needed". Pre-fill the first column from
 Ingesting_Agent365_Data\data-planes-reference\README.md and leave the rest blank.
@@ -57,7 +61,8 @@ Read Setup\README.md, Setup\Prerequisites\README.md and sections 4 (Setup map) a
 Using what I told you we already have, write a setup plan as a table: guide, prerequisite we are missing, owner to ask, lead time,
 and the day it must start so it is ready before the gate that needs it. Put the long-lead items first (labels, Purview audit feed,
 Entra diagnostic setting, GSA client and TLS inspection). If we have no AWS account, say what replaces the LangGraph guide.
-Do not run anything yet.
+Do not run anything yet. The Ingesting_Agent365_Data guides are the Optional track: include them only if we chose it, and
+say so in the table.
 ```
 
 ### Run one setup guide
@@ -72,34 +77,39 @@ place the guide was wrong or slow. Mark anything you could not verify as "Open".
 ### Build the scorecard
 
 ```text
-Copy Eval\Templates\Scorecard.md to scorecard.md. It has one row per success criterion SC-1 to SC-16 with columns for target,
-result, evidence link, owner and status (Not started, In progress, Met, Not met, Open). Leave results empty. Pre-fill the evidence
-column from the "Evidence comes from" column of the plan. Keep the second table for product questions.
+Copy Eval\Templates\Scorecard.md to scorecard.md. It has one row per success criterion SC-1 to SC-16 with a Track column (Core or
+Optional track) and columns for target, result, evidence link, owner and status (Not started, In progress, Met, Not met, Open,
+Not in scope). Leave results empty. If we are not running the Optional track, set SC-1, SC-2, SC-3, SC-9 and SC-11 to "Not in scope".
+Pre-fill the evidence column from the "Evidence comes from" column of the plan. Keep the second table for product questions.
 ```
 
 ### Run the Gate 1 review
 
 ```text
-I will paste the Reference Control Plane viewer status for the five planes. Fill in SC-1 and SC-2 in scorecard.md from it, list which
-planes deliver and with which fields and delay, list the gaps and a suggested owner for each, and draft the Gate 1 summary in five
-bullets. Use Eval\Guides\05-Gate-Reviews.md for the checklist. Mark anything the evidence does not show as Open.
+Core: I will paste what I observed for the first created agent in each Microsoft portal (Entra, Agent Registry and Agent 365 activity,
+Defender, Purview). List which planes show the agent, with which identifiers and how long it took, list the gaps and a suggested
+owner for each, and draft the Gate 1 summary in five bullets. Optional track (only if we chose it): I will also paste the Reference
+Control Plane viewer status for the five planes; fill in SC-1 and SC-2 from it. Use Eval\Guides\05-Gate-Reviews.md for the
+checklists. Mark anything the evidence does not show as Open.
 ```
 
 ### Run the Gate 2 and Gate 3 reviews
 
 ```text
-Gate 2: from my pasted discovery and reconciliation output fill in SC-4, SC-5 and SC-6 in scorecard.md, list every agent that was
-found, missed or unapproved, and say whether the created agent shows an identity, owner and sponsor. Gate 3: from my pasted drill
-timings and the Purview Activity explorer results fill in SC-7, SC-8, SC-9, SC-10, SC-15 and SC-16, build the per-platform stop
-matrix, and list the gaps. Use Eval\Guides\05-Gate-Reviews.md. Draft each gate summary in five bullets. Mark anything the evidence
-does not show as Open.
+Gate 2 (Core): from my pasted discovery output and the manual comparison of the Agent Registry against our approved list fill in SC-4,
+SC-5 and SC-6 in scorecard.md, list every agent that was found, missed or unapproved, and say whether the created agent shows an
+identity, owner and sponsor. Gate 3 (Core): from my pasted drill timings for S4 and S5 and the Purview Activity explorer results fill
+in SC-7, SC-8, SC-10, SC-15 and SC-16, build the per-platform stop matrix, and list the gaps. Optional track (only if we chose it):
+also fill in SC-3, SC-6 automation, SC-9 and drill S3. Use Eval\Guides\05-Gate-Reviews.md. Draft each gate summary in five bullets.
+Mark anything the evidence does not show as Open.
 ```
 
 ### Draft the readout
 
 ```text
 From scorecard.md write a ten-slide outline for the Day 30 readout: one slide per use case, the scorecard, the responsibility map,
-the cost view, the feature-to-license map, the setup runbook, and recommendations. Use Eval\Guides\06-Scorecard-and-Readout.md.
+the cost view, the feature-to-license map, the setup runbook, and recommendations. If we ran the Optional track, add a slide for the
+integration reference and the responsibility map. Use Eval\Guides\06-Scorecard-and-Readout.md.
 Under each slide list the evidence it needs. Do not invent results.
 ```
 

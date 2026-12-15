@@ -5,7 +5,7 @@
 > - **Manually:** follow section 4 step by step. Every command is copy and paste and every admin center click is spelled out.
 > - **With Microsoft documentation:** the official pages behind each step are in the next section.
 >
-> Part of [Ingesting Agent 365 data](../README.md) in the [Customer Eval Build](../../README.md). Use a dev/test tenant; Agent activity sync is a Preview feature.
+> Part of [Ingesting Agent 365 data](../README.md) in the [Customer Eval Build](../../README.md). **Optional track:** the evaluation does not depend on this guide. Use a dev/test tenant; Agent activity sync is a Preview feature.
 
 ## Microsoft documentation for this guide
 

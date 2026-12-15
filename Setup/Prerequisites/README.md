@@ -1,6 +1,6 @@
 # Prerequisites and readiness
 
-Everything you need in place before you start the build guides: tenant, licences, roles, tools, devices and quota. Work through this once, then use the [Setup order](../README.md) to start building.
+Everything you need in place before you start the build guides: tenant, licences, roles, tools, devices and quota. Work through this once, then use the [Setup order](../README.md) to start building. Rows marked **optional track** are only needed if you build the optional landing zone in [Ingesting Agent 365 data](../../Ingesting_Agent365_Data/README.md); you can skip them for the core evaluation.
 
 > **Three ways to use this guide**
 > - **With Microsoft Scout:** paste the [context block and readiness prompt](#with-microsoft-scout) below. Scout does a read-only check of your tenant and subscription and tells you what is missing.
@@ -16,14 +16,14 @@ Use a **dev/test tenant**. Never use production. Several features used in this r
 | Prerequisite | Why | Needed by |
 |---|---|---|
 | A **Microsoft Entra tenant** (dev/test) with **Microsoft Agent 365** available | To create agent identities and read the Agent 365 registry and telemetry | Every guide |
-| **Agent 365 preview access (Frontier)**. Microsoft's current requirement is at least one Microsoft 365 E7 licence in the tenant, enrolment in the Frontier program and acceptance of the Agent 365 terms by a Global Administrator. Confirm on the [Frontier page](https://learn.microsoft.com/en-us/microsoft-agent-365/frontier). | Preview Agent 365 features | Ingesting data, Create an agent, GSA MCP firewall |
-| **Agent 365 licensing for the evaluation users.** Agent 365 is licensed per user, not per agent. Syncing third-party agents' activity (Agent activity sync) needs an Agent 365 or Microsoft 365 E7 licence on at least one user. | Telemetry and governance for third-party agents | [Observability build](../../Ingesting_Agent365_Data/plane-2-observability-build/README.md) |
-| An **Azure subscription** where you are Owner (or Contributor plus User Access Administrator), and quota for a Basic App Service plan in your region | Event Hubs, App Service, PostgreSQL, Application Insights, Azure OpenAI | [Reference Control Plane](../../Ingesting_Agent365_Data/reference-control-plane/README.md), observability build, GSA guide, LangGraph guide |
+| **Agent 365 preview access (Frontier)**. Microsoft's current requirement is at least one Microsoft 365 E7 licence in the tenant, enrolment in the Frontier program and acceptance of the Agent 365 terms by a Global Administrator. Confirm on the [Frontier page](https://learn.microsoft.com/en-us/microsoft-agent-365/frontier). | Preview Agent 365 features | Ingesting data (optional track), Create an agent, GSA MCP firewall |
+| **Agent 365 licensing for the evaluation users.** Agent 365 is licensed per user, not per agent. Syncing third-party agents' activity (Agent activity sync) needs an Agent 365 or Microsoft 365 E7 licence on at least one user. | Telemetry and governance for third-party agents | Optional track: [Observability build](../../Ingesting_Agent365_Data/plane-2-observability-build/README.md) |
+| An **Azure subscription** where you are Owner (or Contributor plus User Access Administrator), and quota for a Basic App Service plan in your region | Azure OpenAI and the MCP server's App Service plan (core). Event Hubs, App Service, PostgreSQL and Application Insights (optional track). | Core: [GSA guide](../gsa-mcp-firewall-demo/README.md), [LangGraph guide](../langgraph-agent365-kubernetes-demo/README.md). Optional track: [Reference Control Plane](../../Ingesting_Agent365_Data/reference-control-plane/README.md), observability build |
 | **Microsoft 365 E5 or E5 Compliance** and **Microsoft 365 Copilot** licences for at least two demo users; sensitivity labels turned on | Purview policies and the Copilot tests | [Purview DLP guide](../purview-copilot-dlp-demo/README.md) |
 | **Global Secure Access** licensing (`Entra_Premium_Internet_Access`), a TLS inspection CA, a demo user and an **Entra-joined Windows 11 device** with the Global Secure Access client | MCP firewall and security profiles | [GSA MCP firewall](../gsa-mcp-firewall-demo/README.md), [local agent](../claude-codelocal-agent/README.md) |
 | A **Windows VM** onboarded to **Microsoft Defender for Endpoint** | AI agent runtime protection (Preview) | [Claude Code + Defender](../claude-code-defender-demo/README.md), [Perception](../microsoft-perception-demo/README.md) |
 | An **AWS account** that can create EKS, EC2 and VPCs (optional) | The third-party host for the created agent | [LangGraph on EKS](../langgraph-agent365-kubernetes-demo/README.md) |
-| A **Microsoft Defender portal** user who can change Streaming API settings | The Defender export is a manual portal step | [Reference Control Plane](../../Ingesting_Agent365_Data/reference-control-plane/README.md) Part 2 |
+| A **Microsoft Defender portal** user who can change Streaming API settings | The Defender export is a manual portal step | Optional track: [Reference Control Plane](../../Ingesting_Agent365_Data/reference-control-plane/README.md) Part 2 |
 
 Commercial terms stay with your Microsoft account team. Licensing changes, so confirm the current terms before you start.
 
@@ -61,11 +61,12 @@ Docker, WSL and Linux knowledge are not needed.
 - [ ] Agent 365 enabled in the tenant; Frontier enrolment done if you need preview features.
 - [ ] Evaluation licences assigned (Agent 365 or Microsoft 365 E7, Microsoft 365 Copilot for two users, Purview, Global Secure Access).
 - [ ] Azure subscription with Owner access and App Service quota in your region.
-- [ ] Resource providers registered: `Microsoft.EventHub`, `Microsoft.Web`, `Microsoft.OperationalInsights`.
+- [ ] Resource providers registered: `Microsoft.Web` and `Microsoft.OperationalInsights` (core), plus `Microsoft.EventHub` (optional track).
 - [ ] Machine with PowerShell 7, Azure CLI 2.60+, Git, Python 3.10+, Node.js LTS.
 - [ ] Entra-joined Windows 11 device with the Global Secure Access client and TLS inspection configured (for the GSA guides).
 - [ ] Windows VM onboarded to Defender for Endpoint (for the endpoint guides).
-- [ ] AWS account (if you will use the LangGraph guide) or a decision to use the `sdk-agent` in the Reference Control Plane instead.
+- [ ] AWS account (if you will use the LangGraph guide) or a decision to use another registered agent instead.
+- [ ] A decision on the **optional track** (landing zone and control plane integration): yes or no. If yes, also confirm Event Hubs quota and a Defender portal user.
 - [ ] A shared tracker for open items, owners and dates.
 
 ---
@@ -124,7 +125,7 @@ Acknowledge, then wait for my next prompt.
 Do a read-only readiness check of tenant <TENANT_ID> and subscription <SUBSCRIPTION_NAME_OR_ID> against the readiness checklist in
 Setup\Prerequisites\README.md. Do not create, change or delete anything. Report in one table: (a) the tools installed on this
 machine and their versions, (b) the Azure subscription, my role on it and whether the providers Microsoft.EventHub, Microsoft.Web and
-Microsoft.OperationalInsights are registered, (c) which Agent 365 related licences are present and how many seats are free,
+Microsoft.OperationalInsights are registered (Microsoft.EventHub matters only if we take the optional track), (c) which Agent 365 related licences are present and how many seats are free,
 (d) whether Agent Registry is visible in the Microsoft 365 admin center and Agent ID in the Entra admin center, (e) existing Entra
 diagnostic settings and where they send data (do NOT edit them), and (f) anything else that could block the guides in Setup\README.md.
 Add a "what this means for the build" column and a "who must fix it" column. Mark anything you cannot check as "Open".

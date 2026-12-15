@@ -2,15 +2,16 @@
 
 This guide covers use case 4: see what Microsoft Purview Data Security Posture Management (DSPM) for AI and its one-click policies add for AI-related data risk, and prove a Purview Data Loss Prevention (DLP) policy for Microsoft 365 Copilot against seeded sensitive files and prompts. It also demonstrates one deliberate gap: an unlabelled document that holds sensitive values. DSPM for AI works without Agent 365. The agent-specific insights are what Agent 365 adds, and the evaluation shows both. Dev/test tenant only, synthetic data only. Prompt blocking and several related Purview features are Preview.
 
-Plan reference: Use case 4, success criterion SC-10, plan days 5 (switch on the one-click policies in audit or simulation mode, where available), 19 to 20 (review detections and recommendations). Label and file preparation should start the day before, because labels can take up to a day to propagate. See the [30-day plan](../30-Day-Plan/README.md).
+Plan reference: Use case 4 (Core), success criterion SC-10, plan days 5 (switch on the one-click policies in audit or simulation mode, where available), 19 to 20 (review detections and recommendations). Label and file preparation should start the day before, because labels can take up to a day to propagate. See the [30-day plan](../30-Day-Plan/README.md).
 
 ## Before you start
 
 | Prerequisite | Where |
 |---|---|
 | Purview Copilot DLP build: labels, synthetic files, SharePoint site and the DLP policy | [Purview Copilot DLP guide](../../Setup/purview-copilot-dlp-demo/README.md), Parts 1 to 5 |
-| Purview audit feed into the control plane (plane 4), to correlate the evidence | [Guide 01](01-Control-Plane-Integration.md) |
 | Scout prompts for the Purview build | [Purview PROMPTS](../../Setup/purview-copilot-dlp-demo/PROMPTS.md) |
+
+This guide is Core and does not need the control plane. Optional track only: if the landing zone is built ([Guide 01 (optional)](01-Optional-Control-Plane-Integration.md)), the Purview audit records (plane 4) can also be read through the Office 365 Management Activity API and correlated there. That is not required for SC-10, which is judged from the Purview portal evidence below.
 
 Roles and licensing:
 
@@ -125,7 +126,7 @@ Prompts 1 and 2 are controls that show the block is targeted. Prompt 9 is the de
 
 | Criterion | Met | Not met | Open |
 |---|---|---|---|
-| SC-10 DSPM for AI policies deployed and effective | All three policy types (Insider Risk Management, DLP, Communication Compliance) deployed, and detections reported for each seeded case, including the prompt 9 gap | A policy type cannot be deployed with a documented cause, or detections for seeded cases are missing | A policy type not available in the tenant's entitlement, a feature still within its propagation window, or a result not confirmed outside test mode |
+| SC-10 DSPM for AI policies deployed and effective (Core) | All three policy types (Insider Risk Management, DLP, Communication Compliance) deployed, and detections reported for each seeded case, including the prompt 9 gap | A policy type cannot be deployed with a documented cause, or detections for seeded cases are missing | A policy type not available in the tenant's entitlement, a feature still within its propagation window, or a result not confirmed outside test mode |
 
 Report a policy type that is unavailable as Open with the entitlement answer from Phase 0 item 0.8, not as a silent omission.
 
@@ -138,6 +139,6 @@ Report a policy type that is unavailable as Open with the entitlement answer fro
 - Rule 3 differs from rule 2: rule 2 blocks the whole answer, rule 3 only removes the web as a source. Enabling Processing prompts on rule 3 blocks the answer entirely.
 - Prompt blocking was Preview when the build was verified (10 November 2026). Check the Learn pages if behavior differs.
 - The Purview audit records (`Agent365`, `CopilotInteraction`) hold identifiers, tool names and timings, not prompt text. In the reference tenant the DSPM Activity explorer AI activities tab listed the interactions, but showed no prompt or response for an SDK agent, and read "Information not available" for a Copilot Studio agent. Published guidance says reading the text needs a collection policy with content capture and the Content Explorer Content Viewer or Microsoft Purview Data Security AI Content Viewer role group. This was not changed or tested in the reference build because it widens who can read what people typed.
-- The Purview audit feed arrives through the Management Activity API and can take up to 12 hours the first time a subscription starts. Whether Copilot-style and Agent 365-style audit records overlap for one interaction: Open.
-- Purview DLP policy changes have no Graph management API. They are portal or Security and Compliance PowerShell only, so they cannot be driven from the control plane broker.
+- Optional track: the Purview audit feed arrives in a landing zone through the Management Activity API and can take up to 12 hours the first time a subscription starts. In the portal, record the observed delay for the Purview audit and Activity explorer records instead. Whether Copilot-style and Agent 365-style audit records overlap for one interaction: Open.
+- Purview DLP policy changes have no Graph management API. They are portal or Security and Compliance PowerShell only, so they cannot be driven from the Optional track broker.
 - Sensitivity labels are left in place after the demo is removed, on purpose.

@@ -2,8 +2,9 @@
 
 Build and evaluate **Microsoft Agent 365** in a dev/test tenant. This repository is a complete, customer-facing guide in two parts:
 
-- **Setup:** everything to build the environment: prerequisites, a landing zone that receives all five Agent 365 data planes, an agent created with its own Entra identity and no stored secret, and the Entra, Purview and Defender controls around it.
-- **Evaluation:** a 30-day plan, step-by-step guides for each use case and gate, and templates for the scorecard and readout.
+- **Setup:** everything to build the environment: prerequisites, an agent created with its own Entra identity and no stored secret, and the Entra, Purview and Defender controls around it.
+- **Evaluation:** a 30-day plan, step-by-step guides for each use case and gate, and templates for the scorecard and readout. The core evaluation reads Agent 365 natively in the Microsoft portals.
+- **Optional track, Ingesting Agent 365 data:** a landing zone that receives all five Agent 365 data planes into a place you own, with a live viewer, correlation and an approval-gated action broker. Build it only if Agent 365 information must flow into your own platforms.
 
 Every guide comes with the source files it needs (scripts, config examples, sample data), **prompts for Microsoft Scout** so an AI agent can do the work while you approve the sign-ins, **manual instructions** you can follow yourself, and **links to the Microsoft documentation** behind each step.
 
@@ -17,25 +18,25 @@ Every guide comes with the source files it needs (scripts, config examples, samp
 |---|---|
 | Check licences, roles, tools and devices | [`Setup/Prerequisites`](Setup/Prerequisites/README.md) |
 | Build the environment, in order | [`Setup`](Setup/README.md) |
-| Understand and ingest the five Agent 365 data planes | [`Ingesting_Agent365_Data`](Ingesting_Agent365_Data/README.md) |
+| Understand the five Agent 365 data planes, or (optional) ingest them into your own platforms | [`Ingesting_Agent365_Data`](Ingesting_Agent365_Data/README.md) |
 | Plan and run the evaluation | [`Eval`](Eval/README.md) and the [30-day plan](Eval/30-Day-Plan/README.md) |
 
 ## Recommended order
 
 1. **Prerequisites.** [Prerequisites and readiness](Setup/Prerequisites/README.md): tenant, licences, roles, tools, devices.
-2. **Ingest the data.** [Ingesting Agent 365 data](Ingesting_Agent365_Data/README.md): read the data planes reference, then build the Reference Control Plane and the observability plane.
-3. **Create an agent and put controls around it.** [Setup](Setup/README.md) steps 2 to 7: LangGraph agent on EKS, Global Secure Access MCP firewall, Purview DLP for Microsoft 365 Copilot, Defender runtime protection, and the optional local-agent and SOC extensions.
-4. **Evaluate.** [Evaluation guidance](Eval/README.md): the 30-day plan, the use-case guides, gate reviews and templates.
+2. **Create an agent and put controls around it.** [Setup](Setup/README.md) steps 1 to 6: LangGraph agent on EKS, Global Secure Access MCP firewall, Purview DLP for Microsoft 365 Copilot, Defender runtime protection, and the optional local-agent and SOC extensions.
+3. **Evaluate.** [Evaluation guidance](Eval/README.md): the 30-day plan, the use-case guides, gate reviews and templates. The core path reads each Agent 365 plane natively in the Microsoft portals.
+4. **Optional: ingest the data.** [Ingesting Agent 365 data](Ingesting_Agent365_Data/README.md): read the data planes reference (recommended for everyone), and build the Reference Control Plane and the observability plane only if Agent 365 information must flow into your own platforms. The matching evaluation guide is [Guide 01 (optional)](Eval/Guides/01-Optional-Control-Plane-Integration.md).
 
-Start the long-lead items on Day 1: Purview labels can take up to a day to propagate, the Purview audit feed up to 12 hours, and the first Entra records can take hours.
+Start the long-lead items on Day 1: Purview labels can take up to a day to propagate. If you take the optional track, the Purview audit feed can take up to 12 hours and the first Entra records in the landing zone can take hours.
 
 ## What is in the repository
 
 | Folder | What it is |
 |---|---|
 | [`Setup/`](Setup/README.md) | Prerequisites and the build guides: [LangGraph agent on EKS](Setup/langgraph-agent365-kubernetes-demo/README.md), [GSA MCP firewall](Setup/gsa-mcp-firewall-demo/README.md), [Purview DLP for Copilot](Setup/purview-copilot-dlp-demo/README.md), [Claude Code + Defender](Setup/claude-code-defender-demo/README.md), [local agent + MCP firewall](Setup/claude-codelocal-agent/README.md) and [Microsoft Perception](Setup/microsoft-perception-demo/README.md) |
-| [`Ingesting_Agent365_Data/`](Ingesting_Agent365_Data/README.md) | The [data planes reference](Ingesting_Agent365_Data/data-planes-reference/README.md), the [observability build](Ingesting_Agent365_Data/plane-2-observability-build/README.md) and the [Reference Control Plane](Ingesting_Agent365_Data/reference-control-plane/README.md) (landing zone, live viewer, correlation, action broker) |
-| [`Eval/`](Eval/README.md) | The [30-day plan](Eval/30-Day-Plan/README.md), the [use-case and gate guides](Eval/Guides/README.md) and the [templates](Eval/Templates/Scorecard.md) |
+| [`Ingesting_Agent365_Data/`](Ingesting_Agent365_Data/README.md) | The [data planes reference](Ingesting_Agent365_Data/data-planes-reference/README.md) (recommended reading) and, as an **optional track**, the [observability build](Ingesting_Agent365_Data/plane-2-observability-build/README.md) and the [Reference Control Plane](Ingesting_Agent365_Data/reference-control-plane/README.md) (landing zone, live viewer, correlation, action broker) |
+| [`Eval/`](Eval/README.md) | The [30-day plan](Eval/30-Day-Plan/README.md) with a Core path and an Optional track, the [use-case and gate guides](Eval/Guides/README.md) and the [templates](Eval/Templates/Scorecard.md) |
 
 ## Three ways to use this repository
 

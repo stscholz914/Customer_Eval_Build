@@ -5,7 +5,7 @@
 > - **Manually:** read the plane sections below and run the verification queries and portal checks they describe.
 > - **With Microsoft documentation:** the official pages behind each plane are listed in the next section.
 >
-> Part of [Ingesting Agent 365 data](../README.md) in the [Customer Eval Build](../../README.md).
+> Part of [Ingesting Agent 365 data](../README.md) in the [Customer Eval Build](../../README.md). The build steps are an **optional track**, but this reference is recommended reading on the core path too, because it explains what each Microsoft portal view shows.
 
 ## Microsoft documentation for this guide
 

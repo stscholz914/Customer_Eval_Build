@@ -7,7 +7,9 @@ Everything about getting Microsoft Agent 365 data **out of Microsoft 365 and int
 > - **Manually:** every folder has a `README.md` with numbered steps, scripts and a troubleshooting table.
 > - **With Microsoft documentation:** each guide lists the Microsoft Learn pages behind its steps. Start with [Agent activity sync to Azure Monitor](https://learn.microsoft.com/microsoft-agent-365/admin/sync-agent-activity-azure-monitor) and [Stream Microsoft Defender XDR events to Azure Event Hubs](https://learn.microsoft.com/en-us/defender-xdr/streaming-api-event-hub).
 
-Use a dev/test tenant. This section is part of [Setup](../Setup/README.md) (step 1) and feeds the [30-day evaluation](../Eval/30-Day-Plan/README.md).
+Use a dev/test tenant. This section is an **optional track** of [Setup](../Setup/README.md) and feeds use case 1 and the Optional-track criteria of the [30-day evaluation](../Eval/30-Day-Plan/README.md).
+
+> **Optional.** You only need this section if Agent 365 information must flow into your own platforms (a registry, an enforcement platform, a SIEM) or you want to correlate one transaction across five records and write a containment command back. The core evaluation reads each plane natively in the Microsoft portals and does not depend on anything here. If you skip it, mark SC-1, SC-2, SC-3, SC-9 and SC-11 **Not in scope** in the [scorecard](../Eval/Templates/Scorecard.md). The [data planes reference](data-planes-reference/README.md) is still recommended reading, because it explains what each portal view shows.
 
 ---
 
@@ -36,7 +38,7 @@ Each plane keeps its own records. Nothing is merged or de-duplicated early.
 1. Read the [data planes reference](data-planes-reference/README.md) so the model is clear (30 minutes).
 2. Build the landing zone and viewer from the [Reference Control Plane](reference-control-plane/README.md), Parts 1 to 5. Start the Entra diagnostic setting and the Purview subscription first: they are the slowest to deliver.
 3. Build the [observability plane](plane-2-observability-build/README.md) and point it at the same Event Hubs namespace.
-4. Create the test agent in [Setup step 2](../Setup/langgraph-agent365-kubernetes-demo/README.md) and watch records arrive in the viewer.
+4. Create the test agent in [Setup step 1](../Setup/langgraph-agent365-kubernetes-demo/README.md) (or use any registered agent) and watch records arrive in the viewer.
 5. Continue with the Reference Control Plane Stages B to E (stored schema, all five adapters, correlation and reconciliation, containment loop) as the evaluation reaches them.
 6. Read [`FINDINGS.md`](reference-control-plane/FINDINGS.md) for what each plane actually delivered and the product questions that came out of it.
 

@@ -5,7 +5,7 @@
 > - **Manually:** follow Parts 1 to 8 below. The numbered PowerShell scripts in [`scripts/`](scripts/) do the building and each Part says what to verify.
 > - **With Microsoft documentation:** the official pages behind each Part are in the next section.
 >
-> Part of [Ingesting Agent 365 data](../README.md) in the [Customer Eval Build](../../README.md). Use a dev/test tenant.
+> Part of [Ingesting Agent 365 data](../README.md) in the [Customer Eval Build](../../README.md). **Optional track:** the evaluation does not depend on this guide. Use a dev/test tenant.
 
 ## Microsoft documentation for this guide
 
