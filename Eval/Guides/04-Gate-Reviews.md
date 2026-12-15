@@ -71,11 +71,13 @@ Decisions:
 
 Five-bullet summary template:
 
+```text
 - Tracks run: Core <YES>. Optional track <YES or NO>. SC-1, SC-2 <results or "Not in scope">.
 - First agent visible in: Entra <YES or NO>, registry <YES or NO>, Defender <YES, NO or not applicable>, Purview <YES or NO>. Observed delays: <VALUES>.
 - Labels and Copilot DLP policy: <STATUS>. DSPM for AI policies started: <LIST or "Open">.
 - Gaps and owners: <LIST>. Unconfirmed items marked Open: <LIST>.
 - Decision: <MOVE ON, ADJUST or STOP>, with actions and dates: <LIST>.
+```
 
 Scout prompt:
 
@@ -125,11 +127,13 @@ Decisions:
 
 Five-bullet summary template:
 
+```text
 - Tracks run: Core <YES>. Optional track <YES or NO>.
 - Coverage: <FOUND> of <SEEDED> agents found. Missed: <LIST>. Unapproved: <LIST>.
 - Reconciliation (manual): <N> differences, all explained: <YES or NO>. Unexplained: <LIST>.
 - Identity: <N> of <N> in-scope agents with identity, owner and sponsor. Exceptions: <LIST and REASON>. Least privilege: no secret found <YES or NO>; granted call <RESULT>; ungranted call <RESULT>.
 - Decision: <MOVE ON, ADJUST or STOP>. Containment target agreed: <VALUE>.
+```
 
 Scout prompt:
 
@@ -179,11 +183,13 @@ Decisions:
 
 Five-bullet summary template:
 
+```text
 - Tracks run: Core <YES>. Optional track <YES or NO>. SC-9 <result or "Not in scope">.
-- Time to alert and time to contain: S4 <S>, S5 <S>, each with and without the person's time. Target: <VALUE>.
+- Time to alert and time to contain: S4 <SECONDS>, S5 <SECONDS>, each with and without the person's time. Target: <VALUE>.
 - Stopped per platform: identity <RESULT>, session or token <RESULT>, runtime activity <RESULT>. Not stopped: <LIST>.
 - Network control: <TOOL> blocked (<CODE>), others allowed, connection ID recorded <YES or NO>.
 - Purview: policy types deployed <LIST>; detections for <N> of <N> seeded cases; gap reproduced <YES or NO>.
+```
 
 Scout prompt:
 
