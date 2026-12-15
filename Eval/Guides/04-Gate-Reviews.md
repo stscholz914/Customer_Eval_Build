@@ -1,12 +1,12 @@
-# Guide 05: Gate reviews
+# Guide 04: Gate reviews
 
-Each of the first three weeks of the evaluation ends in a gate: a short review where the group agrees whether to move on, adjust or stop that thread. Each gate has a Core checklist, which uses the Microsoft portals natively, and an Optional track checklist, which applies only if the control plane integration ([Guide 01 (optional)](01-Optional-Control-Plane-Integration.md)) is being run. Each gate also has an agenda, the decisions to take, a five-bullet summary template and a Scout prompt that drafts it. Targets in the plan are proposals. Where there is no baseline, measure first and agree the threshold at the gate. Dev/test tenant and synthetic data only. Several features involved are Preview.
+Each of the first three weeks of the evaluation ends in a gate: a short review where the group agrees whether to move on, adjust or stop that thread. Each gate has a Core checklist, which uses the Microsoft portals natively, and an Optional track checklist, which applies only if the control plane integration ([Guide 06 (optional)](06-Optional-Control-Plane-Integration.md)) is being run. Each gate also has an agenda, the decisions to take, a five-bullet summary template and a Scout prompt that drafts it. Targets in the plan are proposals. Where there is no baseline, measure first and agree the threshold at the gate. Dev/test tenant and synthetic data only. Several features involved are Preview.
 
 Plan reference: all use cases. Gate 1 at plan days 6 to 7, Gate 2 at plan days 13 to 14, Gate 3 at plan day 21. Core criteria by gate: Gate 1 none scored (native visibility), Gate 2 SC-4, SC-5, SC-6 and SC-15, Gate 3 SC-7, SC-8, SC-10 and SC-16. Optional track criteria: SC-1 and SC-2 (Gate 1), SC-3 (Week 4 correlation), SC-9 (Gate 3), SC-11. If the Optional track is skipped, mark SC-1, SC-2, SC-3, SC-9 and SC-11 "Not in scope" in the scorecard. See the [30-day plan](../30-Day-Plan/README.md).
 
 ## Before you start
 
-- The guides that feed each gate: [Guide 02](02-Discovery-and-Shadow-AI.md) (Gate 2), [Guide 03](03-Containment-Drills.md) and [Guide 04](04-Data-Security-Purview.md) (Gate 3), and [Guide 01 (optional)](01-Optional-Control-Plane-Integration.md) (Optional track at Gate 1 and Gate 2).
+- The guides that feed each gate: [Guide 01](01-Discovery-and-Shadow-AI.md) (Gate 2), [Guide 02](02-Containment-Drills.md) and [Guide 03](03-Data-Security-Purview.md) (Gate 3), and [Guide 06 (optional)](06-Optional-Control-Plane-Integration.md) (Optional track at Gate 1 and Gate 2).
 - A shared tracker with open items, owners and dates, and the [Scorecard](../Templates/Scorecard.md) kept current. The [Responsibility-Map](../Templates/Responsibility-Map.md) and [Effort-Log](../Templates/Effort-Log.md) are used only if the Optional track runs.
 - Decide at kickoff which tracks are run, and record it in the tracker.
 - Roles: the evaluation lead chairs. Attendees are the use case owners plus the identity, SOC, data protection and endpoint measurement owners named in Phase 0. A 30-minute weekly checkpoint runs in addition to the gate.

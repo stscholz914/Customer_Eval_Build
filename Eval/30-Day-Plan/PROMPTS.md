@@ -25,7 +25,7 @@ About us:
 - Our change calendar and freeze dates: <DATES>.
 - What we already have: <AZURE_SUBSCRIPTION_YES_NO>, <AWS_ACCOUNT_YES_NO>, <GSA_LICENSING_YES_NO>, <COPILOT_LICENSES_YES_NO>.
 - Track: <CORE_ONLY_OR_CORE_PLUS_OPTIONAL_TRACK>. Core evaluates Agent 365 natively in the Microsoft portals. The Optional track
-  builds a landing zone and proves the data flows into our own platforms (use case 1, SC-1, SC-2, SC-3, SC-9, SC-11).
+  builds a landing zone and proves the data flows into our own platforms (use case 4, SC-1, SC-2, SC-3, SC-9, SC-11).
 
 Rules: ask before sending or sharing anything; save emails as drafts; mark anything you cannot find as "Open".
 Acknowledge, then wait for my next prompt.
@@ -89,7 +89,7 @@ Pre-fill the evidence column from the "Evidence comes from" column of the plan. 
 Core: I will paste what I observed for the first created agent in each Microsoft portal (Entra, Agent Registry and Agent 365 activity,
 Defender, Purview). List which planes show the agent, with which identifiers and how long it took, list the gaps and a suggested
 owner for each, and draft the Gate 1 summary in five bullets. Optional track (only if we chose it): I will also paste the Reference
-Control Plane viewer status for the five planes; fill in SC-1 and SC-2 from it. Use Eval\Guides\05-Gate-Reviews.md for the
+Control Plane viewer status for the five planes; fill in SC-1 and SC-2 from it. Use Eval\Guides\04-Gate-Reviews.md for the
 checklists. Mark anything the evidence does not show as Open.
 ```
 
@@ -100,7 +100,7 @@ Gate 2 (Core): from my pasted discovery output and the manual comparison of the 
 SC-5 and SC-6 in scorecard.md, list every agent that was found, missed or unapproved, and say whether the created agent shows an
 identity, owner and sponsor. Gate 3 (Core): from my pasted drill timings for S4 and S5 and the Purview Activity explorer results fill
 in SC-7, SC-8, SC-10, SC-15 and SC-16, build the per-platform stop matrix, and list the gaps. Optional track (only if we chose it):
-also fill in SC-3, SC-6 automation, SC-9 and drill S3. Use Eval\Guides\05-Gate-Reviews.md. Draft each gate summary in five bullets.
+also fill in SC-3, SC-6 automation, SC-9 and drill S3. Use Eval\Guides\04-Gate-Reviews.md. Draft each gate summary in five bullets.
 Mark anything the evidence does not show as Open.
 ```
 
@@ -109,7 +109,7 @@ Mark anything the evidence does not show as Open.
 ```text
 From scorecard.md write a ten-slide outline for the Day 30 readout: one slide per use case, the scorecard, the responsibility map,
 the cost view, the feature-to-license map, the setup runbook, and recommendations. If we ran the Optional track, add a slide for the
-integration reference and the responsibility map. Use Eval\Guides\06-Scorecard-and-Readout.md.
+integration reference and the responsibility map. Use Eval\Guides\05-Scorecard-and-Readout.md.
 Under each slide list the evidence it needs. Do not invent results.
 ```
 

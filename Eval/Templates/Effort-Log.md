@@ -1,6 +1,6 @@
 # Effort log
 
-Track the effort to integrate Agent 365 information into your platforms. It is the evidence for SC-11, No additional engineering, which belongs to the Optional track (control plane integration, [Guide 01 (optional)](../Guides/01-Optional-Control-Plane-Integration.md)). If the Optional track is not run, skip this log and mark SC-11 Not in scope in the [Scorecard](Scorecard.md). Add a row for every activity, from the first day, and have the person who did the work enter the hours. Plan: [30-day plan](../30-Day-Plan/README.md). Guide: [Guide 06](../Guides/06-Scorecard-and-Readout.md).
+Track the effort to integrate Agent 365 information into your platforms. It is the evidence for SC-11, No additional engineering, which belongs to the Optional track (control plane integration, [Guide 06 (optional)](../Guides/06-Optional-Control-Plane-Integration.md)). If the Optional track is not run, skip this log and mark SC-11 Not in scope in the [Scorecard](Scorecard.md). Add a row for every activity, from the first day, and have the person who did the work enter the hours. Plan: [30-day plan](../30-Day-Plan/README.md). Guide: [Guide 05](../Guides/05-Scorecard-and-Readout.md).
 
 ## Log
 

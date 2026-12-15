@@ -1,10 +1,10 @@
 # Scorecard
 
-Record one row per success criterion. Targets are proposals: agree them at kickoff and at the gates. Fill Result with numbers or a plain statement, Evidence link with a relative path to the evidence file, and Status with one of: Not started, In progress, Met, Not met, Open, Not in scope. Use Open when evidence is missing or the answer depends on Microsoft. Use Not in scope only for the five Optional track criteria when the control plane integration ([Guide 01 (optional)](../Guides/01-Optional-Control-Plane-Integration.md)) is not run.
+Record one row per success criterion. Targets are proposals: agree them at kickoff and at the gates. Fill Result with numbers or a plain statement, Evidence link with a relative path to the evidence file, and Status with one of: Not started, In progress, Met, Not met, Open, Not in scope. Use Open when evidence is missing or the answer depends on Microsoft. Use Not in scope only for the five Optional track criteria when the control plane integration ([Guide 06 (optional)](../Guides/06-Optional-Control-Plane-Integration.md)) is not run.
 
 Tracks: Core criteria are scored on every evaluation, using the Microsoft portals natively. Optional track criteria apply only if you build the landing zone and integrate with your own control plane. The five Optional track rows below are pre-marked Not in scope. If you run the Optional track, change them to Not started.
 
-Guidance for each criterion is in the matching guide: SC-1 to SC-3 and SC-11 in [Guide 01 (optional)](../Guides/01-Optional-Control-Plane-Integration.md), SC-4 to SC-6 and SC-15 in [Guide 02](../Guides/02-Discovery-and-Shadow-AI.md), SC-7, SC-8, SC-9 and SC-16 in [Guide 03](../Guides/03-Containment-Drills.md), SC-10 in [Guide 04](../Guides/04-Data-Security-Purview.md), SC-12 to SC-14 in [Guide 06](../Guides/06-Scorecard-and-Readout.md). Plan: [30-day plan](../30-Day-Plan/README.md).
+Guidance for each criterion is in the matching guide: SC-1 to SC-3 and SC-11 in [Guide 06 (optional)](../Guides/06-Optional-Control-Plane-Integration.md), SC-4 to SC-6 and SC-15 in [Guide 01](../Guides/01-Discovery-and-Shadow-AI.md), SC-7, SC-8, SC-9 and SC-16 in [Guide 02](../Guides/02-Containment-Drills.md), SC-10 in [Guide 03](../Guides/03-Data-Security-Purview.md), SC-12 to SC-14 in [Guide 05](../Guides/05-Scorecard-and-Readout.md). Plan: [30-day plan](../30-Day-Plan/README.md).
 
 ## Success criteria
 

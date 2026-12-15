@@ -26,7 +26,7 @@ Every guide comes with the source files it needs (scripts, config examples, samp
 1. **Prerequisites.** [Prerequisites and readiness](Setup/Prerequisites/README.md): tenant, licences, roles, tools, devices.
 2. **Create an agent and put controls around it.** [Setup](Setup/README.md) steps 1 to 6: LangGraph agent on EKS, Global Secure Access MCP firewall, Purview DLP for Microsoft 365 Copilot, Defender runtime protection, and the optional local-agent and SOC extensions.
 3. **Evaluate.** [Evaluation guidance](Eval/README.md): the 30-day plan, the use-case guides, gate reviews and templates. The core path reads each Agent 365 plane natively in the Microsoft portals.
-4. **Optional: ingest the data.** [Ingesting Agent 365 data](Ingesting_Agent365_Data/README.md): read the data planes reference (recommended for everyone), and build the Reference Control Plane and the observability plane only if Agent 365 information must flow into your own platforms. The matching evaluation guide is [Guide 01 (optional)](Eval/Guides/01-Optional-Control-Plane-Integration.md).
+4. **Optional: ingest the data.** [Ingesting Agent 365 data](Ingesting_Agent365_Data/README.md): read the data planes reference (recommended for everyone), and build the Reference Control Plane and the observability plane only if Agent 365 information must flow into your own platforms. The matching evaluation guide is [Guide 06 (optional)](Eval/Guides/06-Optional-Control-Plane-Integration.md).
 
 Start the long-lead items on Day 1: Purview labels can take up to a day to propagate. If you take the optional track, the Purview audit feed can take up to 12 hours and the first Entra records in the landing zone can take hours.
 

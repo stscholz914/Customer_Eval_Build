@@ -16,10 +16,10 @@ The plan has two tracks. Everything you need to answer the evaluation questions 
 | | Core | Optional track |
 |---|---|---|
 | **What you do** | Create an agent with its own Entra identity, then evaluate Agent 365 **natively in the Microsoft portals**: the Agent Registry and Agent 365 activity in the Microsoft 365 admin center, Entra, Defender and Purview. Find and identify every agent, run the containment drills, and test the data controls. | Build a landing zone (the Reference Control Plane as a stand-in, or your own platforms), export the five data planes into it, correlate one transaction across five records, automate reconciliation, and write a containment command back through an approval-gated broker. |
-| **Use cases** | 2 Discovery, 3 Containment (drills S4 and S5), 4 Data security | 1 Control plane integration, and drill S3 |
+| **Use cases** | 1 Discovery, 2 Containment (drills S4 and S5), 3 Data security | 4 Control plane integration, and drill S3 |
 | **Success criteria** | SC-4, SC-5, SC-6, SC-7, SC-8, SC-10, SC-12, SC-13, SC-14, SC-15, SC-16 | SC-1, SC-2, SC-3, SC-9, SC-11 |
 | **Setup** | [Prerequisites](../../Setup/Prerequisites/README.md), then the [Setup guides](../../Setup/README.md) | [Ingesting Agent 365 data](../../Ingesting_Agent365_Data/README.md) (optional) |
-| **Evaluation guide** | Guides 02 to 06 | [Guide 01 (optional)](../Guides/01-Optional-Control-Plane-Integration.md), plus the Optional track sections of guides 02, 03 and 05 |
+| **Evaluation guides** | [Guides 01 to 05](../Guides/README.md) | [Guide 06 (optional)](../Guides/06-Optional-Control-Plane-Integration.md), plus the Optional track sections of guides 01, 02 and 04 |
 
 Skipping the Optional track is a normal choice. If you skip it, mark SC-1, SC-2, SC-3, SC-9 and SC-11 **Not in scope** in the [scorecard](../Templates/Scorecard.md). The Optional track items appear in every table below in a separate row or column so you can see exactly what you are leaving out.
 
@@ -29,10 +29,10 @@ Skipping the Optional track is a normal choice. If you skip it, mark SC-1, SC-2,
 
 The evaluation answers these questions in your environment:
 
-1. **Discovery (use case 2):** can Agent 365 find and identify every agent, including shadow AI, and tie each to its own identity?
-2. **Containment (use case 3):** how fast can a rogue agent be detected and blocked, and what exactly is stopped on each platform?
-3. **Data security (use case 4):** what do Microsoft Purview DSPM for AI, its one-click policies and DLP for Microsoft 365 Copilot add for AI-related data risk?
-4. **Value with your own platforms (use case 1, Optional track):** what does Agent 365 add to the platforms you already have, and what do those platforms keep, when its information flows into them?
+1. **Discovery (use case 1):** can Agent 365 find and identify every agent, including shadow AI, and tie each to its own identity?
+2. **Containment (use case 2):** how fast can a rogue agent be detected and blocked, and what exactly is stopped on each platform?
+3. **Data security (use case 3):** what do Microsoft Purview DSPM for AI, its one-click policies and DLP for Microsoft 365 Copilot add for AI-related data risk?
+4. **Value with your own platforms (use case 4, Optional track):** what does Agent 365 add to the platforms you already have, and what do those platforms keep, when its information flows into them?
 
 Across the Core path one condition holds: **every claim has a record behind it**, taken from the Microsoft portals. In the Optional track the extra condition is that **Agent 365 information has to flow into your own platforms**, proven one data plane at a time.
 
@@ -124,7 +124,7 @@ The [prerequisites guide](../../Setup/Prerequisites/README.md) has the checklist
 | 0.2 | Kickoff: confirm the use cases, which track(s) you are running, success criteria, owners, approach | Core | All | One owner per use case plus one for endpoint measurements. |
 | 0.3 | Dev/test tenant ID and a Global Administrator | Core | You | Needed to assign evaluation licenses and create agent identities. |
 | 0.4 | Licenses assigned (see section 10) | Core | You, Microsoft | Evaluation licenses start in dev/test. |
-| 0.5 | Endpoint AI detection and response requirements, and your shadow AI inventory | Core | You | Mapped to use cases 2 and 3. |
+| 0.5 | Endpoint AI detection and response requirements, and your shadow AI inventory | Core | You | Mapped to use cases 1 and 2. |
 | 0.6 | AI review and architecture review submitted | Core | You | Runs in parallel. |
 | 0.7 | Target for the data landing: Event Hubs, storage and access | Optional track | You | Or use the Reference Control Plane until the real target is ready. |
 | 0.8 | Purview entitlement check | Core | You, Microsoft | Decides which DSPM for AI policies and which DLP for Copilot rules can be switched on in dev/test. |
@@ -137,13 +137,13 @@ The [prerequisites guide](../../Setup/Prerequisites/README.md) has the checklist
 
 ## 6. The 30 days
 
-Four weeks and a close. Each week ends in a **gate**: a short review where you agree whether to move on, adjust, or stop that thread. Gate checklists, for both tracks, are in the [gate reviews guide](../Guides/05-Gate-Reviews.md). In the day tables, **Core** rows are the path everyone follows and **Optional** rows are the Optional track.
+Four weeks and a close. Each week ends in a **gate**: a short review where you agree whether to move on, adjust, or stop that thread. Gate checklists, for both tracks, are in the [gate reviews guide](../Guides/04-Gate-Reviews.md). In the day tables, **Core** rows are the path everyone follows and **Optional** rows are the Optional track.
 
 | Week | Days | Theme | Use cases | Gate |
 |---|---|---|---|---|
-| 1 | 1 to 7 | Create the first agent and see it natively in each Microsoft plane | Foundations, start 4 | **Gate 1 (Core):** first agent visible natively in each plane. **(Optional track):** all five planes delivering into the landing zone |
-| 2 | 8 to 14 | Find and identify every agent; stage the network and endpoint controls | 2 | **Gate 2 (Core):** discovery reconciled manually. **(Optional track):** automated reconciliation and registry and identity feeds |
-| 3 | 15 to 21 | Contain a rogue agent; test the data controls | 3, 4 | **Gate 3 (Core):** timed drills S4 and S5, stop matrix, Copilot DLP results. **(Optional track):** drill S3 and broker write-back |
+| 1 | 1 to 7 | Create the first agent and see it natively in each Microsoft plane | Foundations, start 3 | **Gate 1 (Core):** first agent visible natively in each plane. **(Optional track):** all five planes delivering into the landing zone |
+| 2 | 8 to 14 | Find and identify every agent; stage the network and endpoint controls | 1 | **Gate 2 (Core):** discovery reconciled manually. **(Optional track):** automated reconciliation and registry and identity feeds |
+| 3 | 15 to 21 | Contain a rogue agent; test the data controls | 2, 3 | **Gate 3 (Core):** timed drills S4 and S5, stop matrix, Copilot DLP results. **(Optional track):** drill S3 and broker write-back |
 | 4 | 22 to 30 | Repeat, measure, tear down, decide | All | **Readout:** scorecard and recommendations |
 
 ### Week 1 (Days 1 to 7): create the first agent and see it natively
@@ -153,84 +153,84 @@ Four weeks and a close. Each week ends in a **gate**: a short review where you a
 | 1 | Core | Kickoff recap. Confirm owners, assign evaluation licenses, confirm Agent 365 is enabled in the tenant and the Agent Registry is visible. **Start the long-lead items:** create the sensitivity labels and upload the labelled sample files. | [Purview DLP](../../Setup/purview-copilot-dlp-demo/README.md) Parts 1 to 3 | All, Purview owner |
 | 2 to 4 | Core | Create the first agent: an Entra agent blueprint and identity with no stored secret, registered in Agent 365 with the SDK. | [LangGraph agent on EKS](../../Setup/langgraph-agent365-kubernetes-demo/README.md) Steps 5 to 10 | Microsoft |
 | 2 to 3 | Optional | Enable the five exports to the landing target: Entra diagnostic settings, Agent 365 observability (Agent activity sync to your Application Insights, then a diagnostic setting to an Event Hub), Defender XDR Streaming API (a person does the portal step), Purview Management Activity API subscription, Microsoft Graph registry access. Host the viewer. | [Reference Control Plane](../../Ingesting_Agent365_Data/reference-control-plane/README.md) Parts 1 to 5, [observability build](../../Ingesting_Agent365_Data/plane-2-observability-build/README.md) | Identity, security and data teams with Microsoft |
-| 3 to 4 | Core | Smoke test natively: run the agent and confirm it in each Microsoft plane (Entra identity and sign-in and audit logs, Agent Registry and Agent 365 activity in the Microsoft 365 admin center, Defender and Purview where it applies). Record what each shows, the identifiers and the delay. | [Gate reviews](../Guides/05-Gate-Reviews.md) (Gate 1 core checklist), [data planes reference](../../Ingesting_Agent365_Data/data-planes-reference/README.md) | Microsoft |
-| 3 to 4 | Optional | Smoke test in the landing zone: run one scripted agent transaction and confirm a record from each plane. Capture fields, identifiers and latency. | [Guide 01](../Guides/01-Optional-Control-Plane-Integration.md), Reference Control Plane `sdk-agent` | Microsoft |
+| 3 to 4 | Core | Smoke test natively: run the agent and confirm it in each Microsoft plane (Entra identity and sign-in and audit logs, Agent Registry and Agent 365 activity in the Microsoft 365 admin center, Defender and Purview where it applies). Record what each shows, the identifiers and the delay. | [Gate reviews](../Guides/04-Gate-Reviews.md) (Gate 1 core checklist), [data planes reference](../../Ingesting_Agent365_Data/data-planes-reference/README.md) | Microsoft |
+| 3 to 4 | Optional | Smoke test in the landing zone: run one scripted agent transaction and confirm a record from each plane. Capture fields, identifiers and latency. | [Guide 06 (optional)](../Guides/06-Optional-Control-Plane-Integration.md), Reference Control Plane `sdk-agent` | Microsoft |
 | 4 | Core | Endpoint baseline: your endpoint team records before-measurements with its own tools. | | Endpoint team |
-| 5 | Core | Switch on the DSPM for AI one-click policies (Insider Risk Management, DLP, Communication Compliance) in audit or simulation mode where available. Create the Copilot DLP policy and test it in simulation. | [Purview DLP](../../Setup/purview-copilot-dlp-demo/README.md) Parts 4 and 5, [use case 4 guide](../Guides/04-Data-Security-Purview.md) | Purview owner with Microsoft |
-| 6 to 7 | Core | **Gate 1 (Core).** Is the first agent visible in each plane, with which identifiers, and how fast? Agree latency expectations from what you observed. List gaps and who closes them. | [Gate reviews](../Guides/05-Gate-Reviews.md) | All |
-| 6 to 7 | Optional | **Gate 1 (Optional track).** Which planes arrive in the landing zone, with which fields, how fast. List gaps and who closes them. | [Gate reviews](../Guides/05-Gate-Reviews.md) | All |
+| 5 | Core | Switch on the DSPM for AI one-click policies (Insider Risk Management, DLP, Communication Compliance) in audit or simulation mode where available. Create the Copilot DLP policy and test it in simulation. | [Purview DLP](../../Setup/purview-copilot-dlp-demo/README.md) Parts 4 and 5, [use case 3 guide](../Guides/03-Data-Security-Purview.md) | Purview owner with Microsoft |
+| 6 to 7 | Core | **Gate 1 (Core).** Is the first agent visible in each plane, with which identifiers, and how fast? Agree latency expectations from what you observed. List gaps and who closes them. | [Gate reviews](../Guides/04-Gate-Reviews.md) | All |
+| 6 to 7 | Optional | **Gate 1 (Optional track).** Which planes arrive in the landing zone, with which fields, how fast. List gaps and who closes them. | [Gate reviews](../Guides/04-Gate-Reviews.md) | All |
 
 ### Week 2 (Days 8 to 14): find and identify every agent
 
 | Day | Track | Activity | Setup guide | Who |
 |---|---|---|---|---|
-| 8 to 9 | Core | Seed the agent estate: Microsoft-built agents, the SDK-onboarded custom agent from Week 1, local agents and MCP servers (publish the MCP server and register it with Agent 365), and a set of unapproved "shadow" agents. Prepare a sample approved-agent list (a CSV). | [GSA MCP firewall](../../Setup/gsa-mcp-firewall-demo/README.md) Parts 1 and 2, [use case 2 guide](../Guides/02-Discovery-and-Shadow-AI.md) | Microsoft, your AI governance team |
+| 8 to 9 | Core | Seed the agent estate: Microsoft-built agents, the SDK-onboarded custom agent from Week 1, local agents and MCP servers (publish the MCP server and register it with Agent 365), and a set of unapproved "shadow" agents. Prepare a sample approved-agent list (a CSV). | [GSA MCP firewall](../../Setup/gsa-mcp-firewall-demo/README.md) Parts 1 and 2, [use case 1 guide](../Guides/01-Discovery-and-Shadow-AI.md) | Microsoft, your AI governance team |
 | 8 to 9 | Optional | Seed the planted estate and load the approved-agent list into the landing zone. Add a connected-platform agent. | [Estate](../../Ingesting_Agent365_Data/reference-control-plane/estate/README.md), [connected platform](../../Ingesting_Agent365_Data/reference-control-plane/connected-platform/README.md) | Microsoft, your AI governance team |
-| 10 to 11 | Core | Run discovery in the Agent Registry. Reconcile the registry against the approved list by hand. Record found, missed, and unapproved. | [Use case 2 guide](../Guides/02-Discovery-and-Shadow-AI.md) | Microsoft, your AI governance team |
+| 10 to 11 | Core | Run discovery in the Agent Registry. Reconcile the registry against the approved list by hand. Record found, missed, and unapproved. | [Use case 1 guide](../Guides/01-Discovery-and-Shadow-AI.md) | Microsoft, your AI governance team |
 | 10 to 11 | Optional | Run the automated estate reconciliation. | [Stage D](../../Ingesting_Agent365_Data/reference-control-plane/STAGE-D.md) | Microsoft, your AI governance team |
 | 12 | Core | Identity binding: confirm each agent has its own identity, owner and sponsor, not only the user's. Run the least-privilege check: the agent can read what it was granted and is refused (HTTP 403) what it was not. | [LangGraph agent on EKS](../../Setup/langgraph-agent365-kubernetes-demo/README.md) Steps 6, 7 and 10 | Identity team |
 | 13 | Core | Stage the network and endpoint controls for Week 3: create the GSA MCP policy and block rule, link the security profile, attach it with Conditional Access, prepare the client device, and build the Defender runtime-protection device. | [GSA MCP firewall](../../Setup/gsa-mcp-firewall-demo/README.md) Parts 3 to 5, [Claude Code + Defender](../../Setup/claude-code-defender-demo/README.md) | Network, identity and endpoint teams |
-| 13 to 14 | Core | **Gate 2 (Core):** discovery coverage, manual reconciliation result, shadow AI findings, identity, owner and sponsor per agent. | [Gate reviews](../Guides/05-Gate-Reviews.md) | All |
-| 13 to 14 | Optional | **Gate 2 (Optional track):** registry and identity records flowing into the landing zone, automated reconciliation result. | [Gate reviews](../Guides/05-Gate-Reviews.md) | All |
+| 13 to 14 | Core | **Gate 2 (Core):** discovery coverage, manual reconciliation result, shadow AI findings, identity, owner and sponsor per agent. | [Gate reviews](../Guides/04-Gate-Reviews.md) | All |
+| 13 to 14 | Optional | **Gate 2 (Optional track):** registry and identity records flowing into the landing zone, automated reconciliation result. | [Gate reviews](../Guides/04-Gate-Reviews.md) | All |
 
 ### Week 3 (Days 15 to 21): contain a rogue agent and test the data controls
 
 | Day | Track | Activity | Setup guide | Who |
 |---|---|---|---|---|
-| 15 | Core | Agree the drills: bulk export of sensitive data (S4) and a prompt injection attempt (S5). Rebuild the AWS side if it was deleted. | [Use case 3 guide](../Guides/03-Containment-Drills.md) | Security, Microsoft |
+| 15 | Core | Agree the drills: bulk export of sensitive data (S4) and a prompt injection attempt (S5). Rebuild the AWS side if it was deleted. | [Use case 2 guide](../Guides/02-Containment-Drills.md) | Security, Microsoft |
 | 15 | Optional | Add drill S3, over-permissioned tool use, which needs the SDK agent and the broker rules. | [Stage E](../../Ingesting_Agent365_Data/reference-control-plane/STAGE-E.md) | Security, Microsoft |
-| 16 to 17 | Core | Run each drill with a stopwatch. Record time to detect, alert, reach the SOC, and block, using timestamps from the portals. Perform the stop action by hand (disable the agent identity in the Entra admin center, block the agent in the Agent 365 admin center) and record what is stopped per platform: identity, sessions, runtime activity. S4 runs on the managed device in a signed-in session, because the MCP firewall does not apply to a process run as SYSTEM. | [GSA MCP firewall](../../Setup/gsa-mcp-firewall-demo/README.md) Parts 6 and 7, [Claude Code + Defender](../../Setup/claude-code-defender-demo/README.md), [use case 3 guide](../Guides/03-Containment-Drills.md) | SOC, Microsoft |
+| 16 to 17 | Core | Run each drill with a stopwatch. Record time to detect, alert, reach the SOC, and block, using timestamps from the portals. Perform the stop action by hand (disable the agent identity in the Entra admin center, block the agent in the Agent 365 admin center) and record what is stopped per platform: identity, sessions, runtime activity. S4 runs on the managed device in a signed-in session, because the MCP firewall does not apply to a process run as SYSTEM. | [GSA MCP firewall](../../Setup/gsa-mcp-firewall-demo/README.md) Parts 6 and 7, [Claude Code + Defender](../../Setup/claude-code-defender-demo/README.md), [use case 2 guide](../Guides/02-Containment-Drills.md) | SOC, Microsoft |
 | 16 to 17 | Optional | Run drill S3 and time all three drills through the approval-gated broker. | [Stage E](../../Ingesting_Agent365_Data/reference-control-plane/STAGE-E.md) | SOC, Microsoft |
-| 18 | Core | Review the stop matrix: for each platform, record what disabling the identity and blocking the agent did and did not stop. | [Use case 3 guide](../Guides/03-Containment-Drills.md) | You, Microsoft |
+| 18 | Core | Review the stop matrix: for each platform, record what disabling the identity and blocking the agent did and did not stop. | [Use case 2 guide](../Guides/02-Containment-Drills.md) | You, Microsoft |
 | 18 | Optional | Close the loop: a risk or identity signal from the control plane triggers a block through a supported interface (the approval-gated broker). Record effort. | [Broker](../../Ingesting_Agent365_Data/reference-control-plane/broker/README.md) | You, Microsoft |
-| 19 to 20 | Core | Data security: run the Copilot DLP test prompts on allowed and blocked content and collect the evidence from Activity explorer. DSPM for AI review: what the policies found for the seeded prompts and files, and the recommendations. | [Purview DLP](../../Setup/purview-copilot-dlp-demo/README.md) Parts 5 and 6, [use case 4 guide](../Guides/04-Data-Security-Purview.md) | Purview owner |
-| 21 | Core | **Gate 3 (Core):** containment timings for S4 and S5, per-platform stop matrix, Copilot DLP results. | [Gate reviews](../Guides/05-Gate-Reviews.md) | All |
-| 21 | Optional | **Gate 3 (Optional track):** drill S3 timing, write-back result. | [Gate reviews](../Guides/05-Gate-Reviews.md) | All |
+| 19 to 20 | Core | Data security: run the Copilot DLP test prompts on allowed and blocked content and collect the evidence from Activity explorer. DSPM for AI review: what the policies found for the seeded prompts and files, and the recommendations. | [Purview DLP](../../Setup/purview-copilot-dlp-demo/README.md) Parts 5 and 6, [use case 3 guide](../Guides/03-Data-Security-Purview.md) | Purview owner |
+| 21 | Core | **Gate 3 (Core):** containment timings for S4 and S5, per-platform stop matrix, Copilot DLP results. | [Gate reviews](../Guides/04-Gate-Reviews.md) | All |
+| 21 | Optional | **Gate 3 (Optional track):** drill S3 timing, write-back result. | [Gate reviews](../Guides/04-Gate-Reviews.md) | All |
 
 ### Week 4 (Days 22 to 30): repeat, measure, then decide
 
 | Day | Track | Activity | Setup guide | Who |
 |---|---|---|---|---|
-| 22 to 23 | Core | Repeat the created agent's transactions and confirm they appear in each portal view as in Week 1. Note anything that changed. | [Gate reviews](../Guides/05-Gate-Reviews.md) | Microsoft, your architects |
-| 22 to 23 | Optional | Correlation: follow one agent transaction from sign-in to invocation to tool call to alert to audit record, using the agreed keys. Run 20 scripted transactions. | [Stage D](../../Ingesting_Agent365_Data/reference-control-plane/STAGE-D.md), [Guide 01](../Guides/01-Optional-Control-Plane-Integration.md) | Microsoft, your architects |
+| 22 to 23 | Core | Repeat the created agent's transactions and confirm they appear in each portal view as in Week 1. Note anything that changed. | [Gate reviews](../Guides/04-Gate-Reviews.md) | Microsoft, your architects |
+| 22 to 23 | Optional | Correlation: follow one agent transaction from sign-in to invocation to tool call to alert to audit record, using the agreed keys. Run 20 scripted transactions. | [Stage D](../../Ingesting_Agent365_Data/reference-control-plane/STAGE-D.md), [Guide 06 (optional)](../Guides/06-Optional-Control-Plane-Integration.md) | Microsoft, your architects |
 | 24 | Core | Endpoint after-measurements. Cost view: where each charge comes from. | | Endpoint team, Microsoft |
 | 25 to 26 | Core | Complete the feature-to-license map from evidence. In the Optional track also complete the responsibility map. | [Responsibility map](../Templates/Responsibility-Map.md) | All |
-| 27 to 28 | Core | Draft the scorecard with each use case owner. | [Scorecard and readout](../Guides/06-Scorecard-and-Readout.md) | All |
+| 27 to 28 | Core | Draft the scorecard with each use case owner. | [Scorecard and readout](../Guides/05-Scorecard-and-Readout.md) | All |
 | 29 | Core | Rehearse the readout. Tear down what you no longer need: delete the AWS cluster, remove the demo labels and policy, and, if you built the Optional track, run the Reference Control Plane tear-down. | Each guide's tear-down section | Microsoft |
-| 30 | Core | **Readout** to Security, Identity, Governance and your AI leadership: findings, scorecard, recommendations, next steps. | [Scorecard and readout](../Guides/06-Scorecard-and-Readout.md) | All |
+| 30 | Core | **Readout** to Security, Identity, Governance and your AI leadership: findings, scorecard, recommendations, next steps. | [Scorecard and readout](../Guides/05-Scorecard-and-Readout.md) | All |
 
 ## 7. Use cases
 
-Each use case lists what you run, the evidence you keep, and the proposed success criteria. Every scenario also records how the same answer looks in the Microsoft portals, so you can compare consuming the data natively with consuming it in your own platforms. Each use case has a step-by-step guide in [`../Guides/`](../Guides/README.md).
+Each use case lists what you run, the evidence you keep, and the proposed success criteria. Every scenario also records how the same answer looks in the Microsoft portals, so you can compare consuming the data natively with consuming it in your own platforms. Each use case has a step-by-step guide in [`../Guides/`](../Guides/README.md). Use cases 1 to 3 are the Core path; use case 4 is the Optional track.
 
-### Use case 1 (Optional track): Agent 365 with your own control plane
+### Use case 1 (Core): Find and identify every agent, including shadow AI
 
-Do this only if Agent 365 information must flow into your own platforms, or you want one-transaction correlation and write-back. If you skip it, mark SC-1, SC-2, SC-3, SC-9 and SC-11 Not in scope.
-
-- **Run:** the five feeds into the control plane; the responsibility map; the approve, apply policy, detect risk, block flow end to end; the Graph integration under licensed identities. Guide: [Guide 01 (optional)](../Guides/01-Optional-Control-Plane-Integration.md).
-- **Built with:** [Reference Control Plane](../../Ingesting_Agent365_Data/reference-control-plane/README.md) and the [observability build](../../Ingesting_Agent365_Data/plane-2-observability-build/README.md).
-- **Evidence:** records from each plane with identifiers; the completed responsibility map; an integration effort log (hours, configuration versus code, number of custom adapters).
-- **Confirmed, still to re-check in your tenant:** the plane 2 export path. Agent activity sync (preview) writes agent activity as OpenTelemetry traces to an Application Insights resource you own, and a diagnostic setting can fan it out to an Event Hub. Plan for the role assignment on the data collection rule, and note that syncing third-party agents needs an Agent 365 or Microsoft 365 E7 license assigned to at least one user.
-- **Open item to test, not assume:** which registry and governance Graph APIs can be called unattended (application permissions), and which are preview. In the reference build `agentRegistry/agentInstances` returned HTTP 502 even with the right role; the documented replacement is the Copilot package catalog (`/beta/copilot/admin/catalog/packages`), which listed every agent, including the test agents, so test both early.
-
-### Use case 2 (Core): Find and identify every agent, including shadow AI
-
-- **Run:** the seeded estate from Week 2, reconciled against your approved list in the Agent Registry. The estate includes an agent created from an Entra agent blueprint on a third-party host ([LangGraph on EKS](../../Setup/langgraph-agent365-kubernetes-demo/README.md)), an MCP server registered with Agent 365 ([GSA MCP firewall](../../Setup/gsa-mcp-firewall-demo/README.md)) and planted shadow agents. Guide: [02-Discovery-and-Shadow-AI](../Guides/02-Discovery-and-Shadow-AI.md). Optional track: a connected-platform agent and the automated reconciliation.
+- **Run:** the seeded estate from Week 2, reconciled against your approved list in the Agent Registry. The estate includes an agent created from an Entra agent blueprint on a third-party host ([LangGraph on EKS](../../Setup/langgraph-agent365-kubernetes-demo/README.md)), an MCP server registered with Agent 365 ([GSA MCP firewall](../../Setup/gsa-mcp-firewall-demo/README.md)) and planted shadow agents. Guide: [01-Discovery-and-Shadow-AI](../Guides/01-Discovery-and-Shadow-AI.md). Optional track: a connected-platform agent and the automated reconciliation.
 - **Evidence:** discovery coverage table by platform; list of unapproved agents; identity, owner and sponsor per agent; mapping to your shadow AI requirement; the least-privilege result (allowed and refused calls) for the created agent.
 - **Limit to state plainly:** coverage without the SDK on every agent, and third-party platform coverage, are tested and reported as found. A local agent has no Entra agent identity of its own: Global Secure Access records carry the user and the device, so linking a local agent to an identity is a manual step in the reference build.
 
-### Use case 3 (Core): Contain a rogue agent at machine speed
+### Use case 2 (Core): Contain a rogue agent at machine speed
 
-- **Run:** the drills from Week 3. S4 is the bulk export blocked by the Global Secure Access MCP firewall, S5 is the prompt injection blocked by Defender on the device. Optional track: S3, an over-permissioned tool call from the SDK agent, and timing all three through the approval-gated broker. Guide: [03-Containment-Drills](../Guides/03-Containment-Drills.md).
+- **Run:** the drills from Week 3. S4 is the bulk export blocked by the Global Secure Access MCP firewall, S5 is the prompt injection blocked by Defender on the device. Optional track: S3, an over-permissioned tool call from the SDK agent, and timing all three through the approval-gated broker. Guide: [02-Containment-Drills](../Guides/02-Containment-Drills.md).
 - **Evidence:** timeline per drill; per-platform stop matrix; SOC alert content; local MCP access decisions; the Global Secure Access traffic log record for the blocked call.
 - **Reference timings, for comparison only:** in the reference build (using the broker) the tool call to disabled identity took 62 seconds, the prompt injection to disabled took 155 seconds, and the MCP block to disabled took 339 seconds (two minutes of that was a person approving). Manual stops will differ. Measure your own.
 - **Open item to test, not assume:** a runtime interrupt for third-party agents. The kill switch disables the Entra identity. Record whether and how the platform is also signalled.
 
-### Use case 4 (Core): Microsoft Purview DSPM for AI and DLP for Microsoft 365 Copilot
+### Use case 3 (Core): Microsoft Purview DSPM for AI and DLP for Microsoft 365 Copilot
 
-- **Run:** one-click policies for Insider Risk Management, DLP and Communication Compliance against seeded risky prompts and sensitive files, plus the DLP policy for the Microsoft 365 Copilot location from the [Purview guide](../../Setup/purview-copilot-dlp-demo/README.md): labelled files Copilot will not use, prompts with an SSN or card number it refuses, and web search it skips for passport or licence numbers. Guide: [04-Data-Security-Purview](../Guides/04-Data-Security-Purview.md).
+- **Run:** one-click policies for Insider Risk Management, DLP and Communication Compliance against seeded risky prompts and sensitive files, plus the DLP policy for the Microsoft 365 Copilot location from the [Purview guide](../../Setup/purview-copilot-dlp-demo/README.md): labelled files Copilot will not use, prompts with an SSN or card number it refuses, and web search it skips for passport or licence numbers. Guide: [03-Data-Security-Purview](../Guides/03-Data-Security-Purview.md).
 - **Evidence:** policies deployed (clicks, time), detections for each seeded case, recommendations produced, Activity explorer records for the allowed and blocked prompts. Include the deliberate gap: an unlabelled transcript with pasted PII is not stopped by a label rule.
 - **Note:** DSPM for AI works without Agent 365. The agent-specific insights are what Agent 365 adds, and the evaluation shows both.
+
+### Use case 4 (Optional track): Agent 365 with your own control plane
+
+Do this only if Agent 365 information must flow into your own platforms, or you want one-transaction correlation and write-back. If you skip it, mark SC-1, SC-2, SC-3, SC-9 and SC-11 Not in scope.
+
+- **Run:** the five feeds into the control plane; the responsibility map; the approve, apply policy, detect risk, block flow end to end; the Graph integration under licensed identities. Guide: [Guide 06 (optional)](../Guides/06-Optional-Control-Plane-Integration.md).
+- **Built with:** [Reference Control Plane](../../Ingesting_Agent365_Data/reference-control-plane/README.md) and the [observability build](../../Ingesting_Agent365_Data/plane-2-observability-build/README.md).
+- **Evidence:** records from each plane with identifiers; the completed responsibility map; an integration effort log (hours, configuration versus code, number of custom adapters).
+- **Confirmed, still to re-check in your tenant:** the plane 2 export path. Agent activity sync (preview) writes agent activity as OpenTelemetry traces to an Application Insights resource you own, and a diagnostic setting can fan it out to an Event Hub. Plan for the role assignment on the data collection rule, and note that syncing third-party agents needs an Agent 365 or Microsoft 365 E7 license assigned to at least one user.
+- **Open item to test, not assume:** which registry and governance Graph APIs can be called unattended (application permissions), and which are preview. In the reference build `agentRegistry/agentInstances` returned HTTP 502 even with the right role; the documented replacement is the Copilot package catalog (`/beta/copilot/admin/catalog/packages`), which listed every agent, including the test agents, so test both early.
 
 ## 8. Proposed success criteria
 

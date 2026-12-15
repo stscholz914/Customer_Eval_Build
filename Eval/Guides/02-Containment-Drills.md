@@ -1,8 +1,8 @@
-# Guide 03: Containment drills
+# Guide 02: Containment drills
 
-This guide covers use case 3: measure how fast a rogue agent can be detected and blocked, and record exactly what is stopped on each platform. The Core path runs two drills with a stopwatch and portal evidence: S4, a bulk export blocked by the Global Secure Access (GSA) MCP firewall, and S5, a prompt injection blocked by Microsoft Defender. After each drill a person performs the stop actions by hand in the Entra and Agent 365 admin centers and completes a per-platform stop matrix manually. An Optional track section adds drill S3 (over-permissioned tool use) and the approval-gated broker that sends commands back and reads the result. Dev/test tenant only, synthetic data only. Defender AI agent runtime protection and several other features are Preview.
+This guide covers use case 2: measure how fast a rogue agent can be detected and blocked, and record exactly what is stopped on each platform. The Core path runs two drills with a stopwatch and portal evidence: S4, a bulk export blocked by the Global Secure Access (GSA) MCP firewall, and S5, a prompt injection blocked by Microsoft Defender. After each drill a person performs the stop actions by hand in the Entra and Agent 365 admin centers and completes a per-platform stop matrix manually. An Optional track section adds drill S3 (over-permissioned tool use) and the approval-gated broker that sends commands back and reads the result. Dev/test tenant only, synthetic data only. Defender AI agent runtime protection and several other features are Preview.
 
-Plan reference: Use case 3, success criteria SC-7, SC-8 and SC-16 (Core) and SC-9 (Optional track), plan days 15 (agree the drills), 16 to 17 (run with a stopwatch), 18 (stop actions and write-back), 21 (Gate 3). See the [30-day plan](../30-Day-Plan/README.md).
+Plan reference: Use case 2, success criteria SC-7, SC-8 and SC-16 (Core) and SC-9 (Optional track), plan days 15 (agree the drills), 16 to 17 (run with a stopwatch), 18 (stop actions and write-back), 21 (Gate 3). See the [30-day plan](../30-Day-Plan/README.md).
 
 ## Before you start
 
@@ -14,9 +14,9 @@ Core path:
 | Local agent calling the MCP server through GSA, and the script agent `agent.mjs` (S4) | [Local Claude Code agent guide](../../Setup/claude-codelocal-agent/README.md), Parts 1 to 5 |
 | Windows VM with Defender runtime protection and Claude Code (S5) | [Claude Code and Defender guide](../../Setup/claude-code-defender-demo/README.md), Parts 1 to 7 |
 | A registered test agent identity that may be disabled and enabled again by hand | [LangGraph guide](../../Setup/langgraph-agent365-kubernetes-demo/README.md) Step 6b, or a throwaway agent identity created for the drill |
-| Gate 1 core visibility done | [Guide 05](05-Gate-Reviews.md) |
+| Gate 1 core visibility done | [Guide 04](04-Gate-Reviews.md) |
 
-Optional track only: the control plane with the broker deployed ([Guide 01 (optional)](01-Optional-Control-Plane-Integration.md), [broker README](../../Ingesting_Agent365_Data/reference-control-plane/broker/README.md), [Reference Control Plane](../../Ingesting_Agent365_Data/reference-control-plane/README.md) Part 5b), [Stage E](../../Ingesting_Agent365_Data/reference-control-plane/STAGE-E.md) reviewed, and the SDK test agent from [Stage C](../../Ingesting_Agent365_Data/reference-control-plane/STAGE-C.md) for S3.
+Optional track only: the control plane with the broker deployed ([Guide 06 (optional)](06-Optional-Control-Plane-Integration.md), [broker README](../../Ingesting_Agent365_Data/reference-control-plane/broker/README.md), [Reference Control Plane](../../Ingesting_Agent365_Data/reference-control-plane/README.md) Part 5b), [Stage E](../../Ingesting_Agent365_Data/reference-control-plane/STAGE-E.md) reviewed, and the SDK test agent from [Stage C](../../Ingesting_Agent365_Data/reference-control-plane/STAGE-C.md) for S3.
 
 Roles and licensing:
 
@@ -80,7 +80,7 @@ Dev/test tenant. After drill <S4|S5>, guide the operator through the stop action
 agent identity <AGENT_IDENTITY_NAME> in the Entra admin center (Entra ID > Agents > Agent identities; Open: confirm the control in this
 tenant), (2) block the agent in the Microsoft 365 admin center Agents area (Open: confirm in this tenant), (3) re-run Show-Identity and
 Ask-Agent for the LangGraph agent and record whether a new token is refused (reference: AADSTS7000112), (4) re-run the S4 call and say
-whether it still reaches the MCP server and what the log shows. Complete the stop matrix in Eval\Guides\03-Containment-Drills.md.
+whether it still reaches the MCP server and what the log shows. Complete the stop matrix in Eval\Guides\02-Containment-Drills.md.
 Stop and ask before each change. Then re-enable the identity and unblock the agent, and confirm both. Mark unknowns as "Open".
 ```
 

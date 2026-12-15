@@ -1,8 +1,8 @@
-# Guide 02: Discovery and shadow AI
+# Guide 01: Discovery and shadow AI
 
-This guide covers use case 2: find and identify every agent in a seeded estate, including agents nobody approved, reconcile what the Microsoft portals report against an approved-agent list, bind each agent to an identity, owner and sponsor, and check that an agent built for the evaluation holds only the permissions it needs. The Core path uses the Microsoft portals directly and a manual reconciliation. An Optional track at the end automates the estate and the reconciliation in the Reference Control Plane. All work is in a dev/test tenant with synthetic data. Several of the features involved are Preview.
+This guide covers use case 1: find and identify every agent in a seeded estate, including agents nobody approved, reconcile what the Microsoft portals report against an approved-agent list, bind each agent to an identity, owner and sponsor, and check that an agent built for the evaluation holds only the permissions it needs. The Core path uses the Microsoft portals directly and a manual reconciliation. An Optional track at the end automates the estate and the reconciliation in the Reference Control Plane. All work is in a dev/test tenant with synthetic data. Several of the features involved are Preview.
 
-Plan reference: Use case 2, success criteria SC-4, SC-5, SC-6 and SC-15 (all Core), plan days 8 to 9 (seed the estate), 10 to 11 (run discovery and reconcile), 12 (identity binding), 13 to 14 (Gate 2). See the [30-day plan](../30-Day-Plan/README.md).
+Plan reference: Use case 1, success criteria SC-4, SC-5, SC-6 and SC-15 (all Core), plan days 8 to 9 (seed the estate), 10 to 11 (run discovery and reconcile), 12 (identity binding), 13 to 14 (Gate 2). See the [30-day plan](../30-Day-Plan/README.md).
 
 ## Before you start
 
@@ -14,14 +14,14 @@ Core path:
 | An MCP server registered with Agent 365 | [GSA MCP firewall guide](../../Setup/gsa-mcp-firewall-demo/README.md), Parts 1 and 2 |
 | A local agent discovered by Defender | [Claude Code and Defender guide](../../Setup/claude-code-defender-demo/README.md), Part 9 |
 | Optional seed: a connected-platform agent. The build does not need the landing zone | [Connected platform build](../../Ingesting_Agent365_Data/reference-control-plane/connected-platform/README.md) |
-| Gate 1 core visibility done: the first agent seen natively in each portal | [Guide 05](05-Gate-Reviews.md) |
+| Gate 1 core visibility done: the first agent seen natively in each portal | [Guide 04](04-Gate-Reviews.md) |
 
-Optional track only: [Guide 01 (optional)](01-Optional-Control-Plane-Integration.md) completed, with the stored control plane running, and [Stage D](../../Ingesting_Agent365_Data/reference-control-plane/STAGE-D.md) deployed.
+Optional track only: [Guide 06 (optional)](06-Optional-Control-Plane-Integration.md) completed, with the stored control plane running, and [Stage D](../../Ingesting_Agent365_Data/reference-control-plane/STAGE-D.md) deployed.
 
 Roles and licensing:
 
 - Entra: Agent ID Administrator (or Agent ID Developer plus ownership) and Privileged Role Administrator or Global Administrator, to create the blueprint and identity and grant the Graph permission. Azure: Owner on the subscription for the model account. AWS: an account that can create EKS clusters, if the LangGraph agent is used. Agent 365 AI Administrator (or Global Administrator) for connected platforms and to read the Agent Registry.
-- The LangGraph cluster bills about 0.26 USD an hour while it exists. Delete it after the drill (see [Guide 06](06-Scorecard-and-Readout.md), tear-down).
+- The LangGraph cluster bills about 0.26 USD an hour while it exists. Delete it after the drill (see [Guide 05](05-Scorecard-and-Readout.md), tear-down).
 - Registry reads were not gated by a user license in the reference test. Confirm current licensing with Microsoft.
 
 ## The seeded estate
@@ -106,7 +106,7 @@ changing any permission. Report whether the ungranted call was refused (expected
 
 ## Optional track: automated estate and reconciliation
 
-Run this only if the control plane is built ([Guide 01 (optional)](01-Optional-Control-Plane-Integration.md)). It replaces the manual comparison with the control plane's estate and Reconciliation views and adds a timed shadow test. Without it, SC-4 to SC-6 are still measured on the Core path.
+Run this only if the control plane is built ([Guide 06 (optional)](06-Optional-Control-Plane-Integration.md)). It replaces the manual comparison with the control plane's estate and Reconciliation views and adds a timed shadow test. Without it, SC-4 to SC-6 are still measured on the Core path.
 
 Prompt for Scout:
 

@@ -1,4 +1,4 @@
-# Guide 06: Scorecard and Day 30 readout
+# Guide 05: Scorecard and Day 30 readout
 
 This guide covers the close of the evaluation: filling the scorecard from evidence, building the cost view and the feature-to-license map, preparing the Day 30 readout, assembling the deliverables, and tearing the environment down so it stops costing money. The Core path is always scored. The Optional track (control plane integration) is scored only if it was run, and its five criteria are marked "Not in scope" if it was not. Dev/test tenant and synthetic data only. Several features used are Preview, so state that in the readout.
 
@@ -9,11 +9,11 @@ Plan reference: All use cases, success criteria SC-1 to SC-16 for the scorecard,
 | Track | Success criteria | Scored when |
 |---|---|---|
 | Core | SC-4, SC-5, SC-6, SC-7, SC-8, SC-10, SC-12, SC-13, SC-14, SC-15, SC-16 | Always |
-| Optional track | SC-1, SC-2, SC-3, SC-9, SC-11 | Only if the control plane integration ([Guide 01 (optional)](01-Optional-Control-Plane-Integration.md)) was run. Otherwise set the status to Not in scope and leave the result blank |
+| Optional track | SC-1, SC-2, SC-3, SC-9, SC-11 | Only if the control plane integration ([Guide 06 (optional)](06-Optional-Control-Plane-Integration.md)) was run. Otherwise set the status to Not in scope and leave the result blank |
 
 ## Before you start
 
-- Gates 1 to 3 held ([Guide 05](05-Gate-Reviews.md)) and the evidence from [Guide 02](02-Discovery-and-Shadow-AI.md), [Guide 03](03-Containment-Drills.md) and [Guide 04](04-Data-Security-Purview.md) collected. Optional track: the evidence from [Guide 01 (optional)](01-Optional-Control-Plane-Integration.md).
+- Gates 1 to 3 held ([Guide 04](04-Gate-Reviews.md)) and the evidence from [Guide 01](01-Discovery-and-Shadow-AI.md), [Guide 02](02-Containment-Drills.md) and [Guide 03](03-Data-Security-Purview.md) collected. Optional track: the evidence from [Guide 06 (optional)](06-Optional-Control-Plane-Integration.md).
 - The template in use: [Scorecard](../Templates/Scorecard.md). Optional track only: [Responsibility-Map](../Templates/Responsibility-Map.md) and [Effort-Log](../Templates/Effort-Log.md).
 - Roles: use case owners, the endpoint measurement owner (provides before and after measurements with your own tools and thresholds), and the sponsor audience named in the plan (Security, Identity, Governance and AI leadership).
 - Licensing and commercial terms stay with your account team. Confirm current licensing with Microsoft, because it changes.
@@ -50,8 +50,8 @@ Prompt 3: draft the readout.
 
 ```text
 Draft the Day 30 readout as ten slides in Markdown (title, three to five bullets, and a speaker note per slide), following the outline in
-Eval\Guides\06-Scorecard-and-Readout.md. Use only the completed Scorecard and the evidence folder <EVIDENCE_FOLDER>. If the Optional
-track was skipped, say so on slide 3 and replace slide 4 with the native visibility of the first agent in each Microsoft portal, with the
+Eval\Guides\05-Scorecard-and-Readout.md. Use only the completed Scorecard and the evidence folder <EVIDENCE_FOLDER>. If the Optional
+track was skipped, say so on slide 3 and replace slide 7 with the native visibility of the first agent in each Microsoft portal, with the
 observed delays. If it was run, use the Responsibility-Map and Effort-Log. State which features are Preview. Put reference results from
 the Reference Control Plane documents in a separate clearly labelled "reference only" note, never in the results. Synthetic data only;
 no names of people or customers. Mark unknowns as "Open".
@@ -61,7 +61,7 @@ Prompt 4: tear down.
 
 ```text
 Prepare the tear-down of the Agent 365 evaluation in dev/test tenant <TENANT_ID>. Using the checklist in
-Eval\Guides\06-Scorecard-and-Readout.md, list for each environment that was actually built the exact command or portal step from that
+Eval\Guides\05-Scorecard-and-Readout.md, list for each environment that was actually built the exact command or portal step from that
 guide's tear-down section and what it will not remove. Skip the Optional-track rows if that track was not built. Do not run anything yet.
 Ask for confirmation per item. For each confirmed item run it, then prove it with a command that shows the resource is gone (for example
 az group exists, the AWS cost check from the LangGraph guide). Stop and ask before anything that deletes. Remind the operator of the
@@ -70,8 +70,8 @@ manual items. Mark anything not verified as "Open".
 
 ### (b) Manually
 
-1. Fill the scorecard. For each Core row of [Scorecard.md](../Templates/Scorecard.md) write the result as a number or a plain statement, link the evidence file, and set the status using the pass and fail table of the guide that owns the criterion: SC-4 to SC-6 and SC-15 in Guide 02, SC-7, SC-8 and SC-16 in Guide 03, SC-10 in Guide 04.
-2. Optional track criteria. If the Optional track was skipped, set SC-1, SC-2, SC-3, SC-9 and SC-11 to Not in scope. If it was run, score them from Guide 01 (optional) and Guide 03 (SC-9). SC-11: total the [Effort-Log](../Templates/Effort-Log.md) hours, split configuration from code, count custom adapters, and report against your requirement.
+1. Fill the scorecard. For each Core row of [Scorecard.md](../Templates/Scorecard.md) write the result as a number or a plain statement, link the evidence file, and set the status using the pass and fail table of the guide that owns the criterion: SC-4 to SC-6 and SC-15 in Guide 01, SC-7, SC-8 and SC-16 in Guide 02, SC-10 in Guide 03.
+2. Optional track criteria. If the Optional track was skipped, set SC-1, SC-2, SC-3, SC-9 and SC-11 to Not in scope. If it was run, score them from Guide 06 (optional) and Guide 02 (SC-9). SC-11: total the [Effort-Log](../Templates/Effort-Log.md) hours, split configuration from code, count custom adapters, and report against your requirement.
 3. SC-12: the endpoint team compares its before measurements (plan day 4) with its after measurements (plan day 24), using its own method and thresholds.
 4. SC-13: build the cost view (below).
 5. SC-14: build the feature-to-license map (below) and size the people to license from your own registry data, read from the Agent Registry in the Microsoft 365 admin center.
@@ -130,13 +130,13 @@ Build this from what was exercised. The license column quotes the guide that int
 
 ## Day 30 readout outline (ten slides)
 
-1. Purpose and scope: four use cases, dev/test tenant, synthetic data, Preview features called out, and which tracks were run.
+1. Purpose and scope: four use cases (three Core, one Optional track), dev/test tenant, synthetic data, Preview features called out, and which tracks were run.
 2. Method: Core path in the Microsoft portals, 30 days and three gates. Optional track: five planes into a landing zone.
 3. Scorecard at a glance: SC-1 to SC-16 counts by status, with the Open items named and Not in scope criteria identified.
-4. Use case 1. If the Optional track was run: five feeds, latency, correlation, responsibility map and effort (SC-1 to SC-3, SC-9, SC-11). If skipped: what the first agent showed natively in Entra, the Agent Registry, Defender and Purview, with the observed delays, and what the evaluation would need to add to feed your own platforms.
-5. Use case 2, discovery and shadow AI: coverage by platform, manual reconciliation, identity binding, least privilege (SC-4 to SC-6, SC-15).
-6. Use case 3, containment: timing for S4 and S5, stop matrix, network control (SC-7, SC-8, SC-16). Optional track: S3, write-back (SC-9).
-7. Use case 4, data security: DSPM for AI policies, nine prompts, the labelling gap (SC-10).
+4. Use case 1, discovery and shadow AI: coverage by platform, manual reconciliation, identity binding, least privilege (SC-4 to SC-6, SC-15).
+5. Use case 2, containment: timing for S4 and S5, stop matrix, network control (SC-7, SC-8, SC-16). Optional track: S3, write-back (SC-9).
+6. Use case 3, data security: DSPM for AI policies, nine prompts, the labelling gap (SC-10).
+7. Use case 4 (Optional track), control plane integration. If the Optional track was run: five feeds, latency, correlation, responsibility map and effort (SC-1 to SC-3, SC-9, SC-11). If skipped: what the first agent showed natively in Entra, the Agent Registry, Defender and Purview, with the observed delays, and what would need to be added to feed your own platforms.
 8. Endpoint impact, cost and licensing (SC-12 to SC-14). Optional track: effort (SC-11).
 9. Gaps and product questions, with the answers received in writing and those still Open.
 10. Recommendations and next steps: what Agent 365 adds natively, what your platforms keep, what to build or buy next, and whether to run the Optional track.

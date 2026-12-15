@@ -29,7 +29,7 @@ By the end of the **core setup** you will have:
 
 **Start the long-lead items first.** The Purview labels (step 3, Parts 1 to 3) can take up to a day to propagate. If you take the optional track, the Purview audit feed can take up to 12 hours after its subscription starts and the first Entra records in the landing zone can take hours. Kick these off on Day 1 and do the rest while they settle.
 
-**See each plane natively.** On the core path you read the result in the Microsoft portals rather than in a landing zone: the Agent Registry and Agent 365 activity in the Microsoft 365 admin center, Entra agent identities and logs, Defender alerts, and Purview audit and Activity explorer. The [gate reviews guide](../Eval/Guides/05-Gate-Reviews.md) has the checklist, and the [data planes reference](../Ingesting_Agent365_Data/data-planes-reference/README.md) explains what each view shows (recommended reading even if you skip the optional track).
+**See each plane natively.** On the core path you read the result in the Microsoft portals rather than in a landing zone: the Agent Registry and Agent 365 activity in the Microsoft 365 admin center, Entra agent identities and logs, Defender alerts, and Purview audit and Activity explorer. The [gate reviews guide](../Eval/Guides/04-Gate-Reviews.md) has the checklist, and the [data planes reference](../Ingesting_Agent365_Data/data-planes-reference/README.md) explains what each view shows (recommended reading even if you skip the optional track).
 
 ## How the steps map to the evaluation
 

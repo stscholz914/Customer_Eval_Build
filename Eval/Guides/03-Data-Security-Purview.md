@@ -1,8 +1,8 @@
-# Guide 04: Data security with Microsoft Purview
+# Guide 03: Data security with Microsoft Purview
 
-This guide covers use case 4: see what Microsoft Purview Data Security Posture Management (DSPM) for AI and its one-click policies add for AI-related data risk, and prove a Purview Data Loss Prevention (DLP) policy for Microsoft 365 Copilot against seeded sensitive files and prompts. It also demonstrates one deliberate gap: an unlabelled document that holds sensitive values. DSPM for AI works without Agent 365. The agent-specific insights are what Agent 365 adds, and the evaluation shows both. Dev/test tenant only, synthetic data only. Prompt blocking and several related Purview features are Preview.
+This guide covers use case 3: see what Microsoft Purview Data Security Posture Management (DSPM) for AI and its one-click policies add for AI-related data risk, and prove a Purview Data Loss Prevention (DLP) policy for Microsoft 365 Copilot against seeded sensitive files and prompts. It also demonstrates one deliberate gap: an unlabelled document that holds sensitive values. DSPM for AI works without Agent 365. The agent-specific insights are what Agent 365 adds, and the evaluation shows both. Dev/test tenant only, synthetic data only. Prompt blocking and several related Purview features are Preview.
 
-Plan reference: Use case 4 (Core), success criterion SC-10, plan days 5 (switch on the one-click policies in audit or simulation mode, where available), 19 to 20 (review detections and recommendations). Label and file preparation should start the day before, because labels can take up to a day to propagate. See the [30-day plan](../30-Day-Plan/README.md).
+Plan reference: Use case 3 (Core), success criterion SC-10, plan days 5 (switch on the one-click policies in audit or simulation mode, where available), 19 to 20 (review detections and recommendations). Label and file preparation should start the day before, because labels can take up to a day to propagate. See the [30-day plan](../30-Day-Plan/README.md).
 
 ## Before you start
 
@@ -11,7 +11,7 @@ Plan reference: Use case 4 (Core), success criterion SC-10, plan days 5 (switch 
 | Purview Copilot DLP build: labels, synthetic files, SharePoint site and the DLP policy | [Purview Copilot DLP guide](../../Setup/purview-copilot-dlp-demo/README.md), Parts 1 to 5 |
 | Scout prompts for the Purview build | [Purview PROMPTS](../../Setup/purview-copilot-dlp-demo/PROMPTS.md) |
 
-This guide is Core and does not need the control plane. Optional track only: if the landing zone is built ([Guide 01 (optional)](01-Optional-Control-Plane-Integration.md)), the Purview audit records (plane 4) can also be read through the Office 365 Management Activity API and correlated there. That is not required for SC-10, which is judged from the Purview portal evidence below.
+This guide is Core and does not need the control plane. Optional track only: if the landing zone is built ([Guide 06 (optional)](06-Optional-Control-Plane-Integration.md)), the Purview audit records (plane 4) can also be read through the Office 365 Management Activity API and correlated there. That is not required for SC-10, which is judged from the Purview portal evidence below.
 
 Roles and licensing:
 
@@ -65,7 +65,7 @@ in audit or simulation mode, and record clicks and minutes taken. Show screensho
 Prompt 3: run and score the nine test prompts.
 
 ```text
-For the nine prompts in Eval\Guides\04-Data-Security-Purview.md, the operator pastes each Copilot result. For each, state whether it matches the
+For the nine prompts in Eval\Guides\03-Data-Security-Purview.md, the operator pastes each Copilot result. For each, state whether it matches the
 expected result for the current policy mode (simulation or enabled), name the Troubleshooting row in the Purview guide if it does not,
 and say where to find the matching entry in Purview Activity explorer. Finish with a table: prompt, expected, actual, matched
 (yes, no, open), evidence location. Synthetic data only. Mark unknowns as "Open".
@@ -120,7 +120,7 @@ Prompts 1 and 2 are controls that show the block is targeted. Prompt 9 is the de
 | Result of each of the nine prompts, with the Copilot message | Copilot window, screenshots | SC-10 |
 | Detections for each seeded case and the rule that matched | Purview Activity explorer (DLP and DSPM for AI, AI activities tab) | SC-10 |
 | Recommendations produced by DSPM for AI | DSPM for AI | SC-10 |
-| What Agent 365 adds beyond DSPM for AI on its own, in your own words | Review at plan days 19 to 20 | Use case 4 |
+| What Agent 365 adds beyond DSPM for AI on its own, in your own words | Review at plan days 19 to 20 | Use case 3 |
 
 ## Pass / fail guidance
 

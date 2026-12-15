@@ -7,7 +7,7 @@ Everything about getting Microsoft Agent 365 data **out of Microsoft 365 and int
 > - **Manually:** every folder has a `README.md` with numbered steps, scripts and a troubleshooting table.
 > - **With Microsoft documentation:** each guide lists the Microsoft Learn pages behind its steps. Start with [Agent activity sync to Azure Monitor](https://learn.microsoft.com/microsoft-agent-365/admin/sync-agent-activity-azure-monitor) and [Stream Microsoft Defender XDR events to Azure Event Hubs](https://learn.microsoft.com/en-us/defender-xdr/streaming-api-event-hub).
 
-Use a dev/test tenant. This section is an **optional track** of [Setup](../Setup/README.md) and feeds use case 1 and the Optional-track criteria of the [30-day evaluation](../Eval/30-Day-Plan/README.md).
+Use a dev/test tenant. This section is an **optional track** of [Setup](../Setup/README.md) and feeds use case 4 and the Optional-track criteria of the [30-day evaluation](../Eval/30-Day-Plan/README.md).
 
 > **Optional.** You only need this section if Agent 365 information must flow into your own platforms (a registry, an enforcement platform, a SIEM) or you want to correlate one transaction across five records and write a containment command back. The core evaluation reads each plane natively in the Microsoft portals and does not depend on anything here. If you skip it, mark SC-1, SC-2, SC-3, SC-9 and SC-11 **Not in scope** in the [scorecard](../Eval/Templates/Scorecard.md). The [data planes reference](data-planes-reference/README.md) is still recommended reading, because it explains what each portal view shows.
 
