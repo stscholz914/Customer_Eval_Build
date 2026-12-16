@@ -1,4 +1,4 @@
-# Build it with Scout: copy-paste prompts
+# Build it with an AI agent: copy-paste prompts
 
 These prompts let an AI agent such as **Microsoft Scout** (or any agent that can run commands and drive a browser) do the work in [`README.md`](README.md) for you. You stay in charge of what only a human should do: **signing in, approving MFA or passkey prompts, doing the Defender portal step, and confirming anything that costs money, grants a permission or deletes something.**
 

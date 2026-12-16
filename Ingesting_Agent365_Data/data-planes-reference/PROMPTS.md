@@ -1,4 +1,4 @@
-# Build it with Scout: copy-paste prompts
+# Build it with an AI agent: copy-paste prompts
 
 Read-only prompts for checking the five Agent 365 data planes in [`README.md`](README.md) against **your own** dev/test tenant. None of them changes anything. To build the landing zone and viewer that receive the data, use [`../reference-control-plane/PROMPTS.md`](../reference-control-plane/PROMPTS.md).
 

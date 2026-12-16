@@ -1,4 +1,4 @@
-# Build it with Scout: copy-paste prompts
+# Build it with an AI agent: copy-paste prompts
 
 These prompts let an AI agent such as **Microsoft Scout** (or any agent that can run commands and drive a browser) do the work in [`README.md`](README.md) for you: onboarding a Windows VM to Defender for Endpoint, enabling AI agent runtime protection, installing Claude Code with a local stub model, and proving the block. You stay in charge of the things only a human can do: **signing in, approving MFA, passkey or device-code prompts, and confirming anything that changes the VM, the tenant or Defender.**
 

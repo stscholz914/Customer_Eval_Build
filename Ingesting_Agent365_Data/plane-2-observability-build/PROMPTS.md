@@ -1,4 +1,4 @@
-# Build it with Scout: copy-paste prompts
+# Build it with an AI agent: copy-paste prompts
 
 These prompts let an AI agent such as **Microsoft Scout** (or any agent that can run commands and drive a browser) do the work in [`README.md`](README.md) for you: create an OTLP-enabled Application Insights resource, grant Agent 365 permission to write to it, set up the sync in the Microsoft 365 admin center, and optionally fan the same data out to an Event Hub. You stay in charge of the things only a human can do: **signing in, approving MFA or passkey prompts, and confirming anything that creates billable resources or changes tenant-wide settings.**
 

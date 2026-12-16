@@ -1,4 +1,4 @@
-# Build it with Scout: copy-paste prompts
+# Build it with an AI agent: copy-paste prompts
 
 Prompts for turning the 30-day plan in [`README.md`](README.md) into one tailored to your organisation, setting up the environment, running the plan, and reading out the result. They work with **Microsoft Scout** or any AI agent that can read files, run commands and use a browser. Nothing here sends anything to anyone: the prompts that write emails or messages save a **draft** for you to review.
 

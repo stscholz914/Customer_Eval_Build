@@ -1,6 +1,6 @@
 # Setup: build the Agent 365 evaluation environment
 
-The build guides for a Microsoft Agent 365 evaluation, in the order to do them. Each guide is a complete, repeatable build with its source files and a `PROMPTS.md` for [Microsoft Scout](../README.md#three-ways-to-use-this-repository), and each one includes manual steps and the Microsoft documentation behind them.
+The build guides for a Microsoft Agent 365 evaluation, in the order to do them. Each guide is a complete, repeatable build with its source files and a `PROMPTS.md` for [an AI agent of your choice](../README.md#three-ways-to-use-this-repository), and each one includes manual steps and the Microsoft documentation behind them.
 
 By the end of the **core setup** you will have:
 

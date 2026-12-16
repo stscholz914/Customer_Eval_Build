@@ -3,7 +3,7 @@
 Everything about getting Microsoft Agent 365 data **out of Microsoft 365 and into a place you control**: what the five data planes are, how to export each one, a verified build for the observability plane, and a full reference implementation (the **Reference Control Plane**) that stands up a landing zone and a live viewer across all five planes in your own tenant.
 
 > **Three ways to use these guides**
-> - **With Microsoft Scout:** every folder has a `PROMPTS.md`. Paste the context block, then the one-prompt build or the stage prompts.
+> - **With an AI agent of your choice (such as Microsoft Scout):** every folder has a `PROMPTS.md`. Paste the context block, then the one-prompt build or the stage prompts.
 > - **Manually:** every folder has a `README.md` with numbered steps, scripts and a troubleshooting table.
 > - **With Microsoft documentation:** each guide lists the Microsoft Learn pages behind its steps. Start with [Agent activity sync to Azure Monitor](https://learn.microsoft.com/microsoft-agent-365/admin/sync-agent-activity-azure-monitor) and [Stream Microsoft Defender XDR events to Azure Event Hubs](https://learn.microsoft.com/en-us/defender-xdr/streaming-api-event-hub).
 

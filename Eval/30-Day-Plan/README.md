@@ -5,7 +5,7 @@ A plan for evaluating Microsoft Agent 365 in a **dev/test tenant**. Everything m
 > This is a template. Replace the bracketed roles with the names of your own platforms and owners. It contains no customer data.
 
 > **Three ways to use this plan**
-> - **With Microsoft Scout:** [`PROMPTS.md`](PROMPTS.md) has prompts to tailor the plan, plan the setup, run each setup guide, build the scorecard, run the gate reviews and draft the readout.
+> - **With an AI agent of your choice (such as Microsoft Scout):** [`PROMPTS.md`](PROMPTS.md) has prompts to tailor the plan, plan the setup, run each setup guide, build the scorecard, run the gate reviews and draft the readout.
 > - **Manually:** follow the day tables in section 6. Each day links the setup guide that does the work and the evaluation guide that tells you what to record.
 > - **With Microsoft documentation:** each guide ends with the Microsoft Learn pages behind it. Start with [Microsoft Agent 365 overview](https://learn.microsoft.com/en-us/microsoft-agent-365/overview) and [Preview Agent 365 features through the Frontier program](https://learn.microsoft.com/en-us/microsoft-agent-365/frontier).
 

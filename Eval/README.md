@@ -3,7 +3,7 @@
 How to evaluate Microsoft Agent 365 in a dev/test tenant: a **30-day plan**, **step-by-step guides** for each use case and gate, and **templates** for the scorecard, responsibility map and effort log. It assumes the test agents and controls from [Setup](../Setup/README.md) are built, or are being built alongside the first two weeks. The landing zone in [Ingesting Agent 365 data](../Ingesting_Agent365_Data/README.md) is **optional**: you only need it if Agent 365 information must flow into your own platforms.
 
 > **Three ways to use this section**
-> - **With Microsoft Scout:** the plan and every guide have copy-paste prompts that tailor the plan, run each step, build the scorecard and draft the readout.
+> - **With an AI agent of your choice (such as Microsoft Scout):** the plan and every guide have copy-paste prompts that tailor the plan, run each step, build the scorecard and draft the readout.
 > - **Manually:** the plan has day-by-day tables, and each guide has numbered steps, the evidence to capture and pass or fail guidance.
 > - **With Microsoft documentation:** each guide lists the Microsoft Learn pages behind it.
 

@@ -3,7 +3,7 @@
 Everything you need in place before you start the build guides: tenant, licences, roles, tools, devices and quota. Work through this once, then use the [Setup order](../README.md) to start building. Rows marked **optional track** are only needed if you build the optional landing zone in [Ingesting Agent 365 data](../../Ingesting_Agent365_Data/README.md); you can skip them for the core evaluation.
 
 > **Three ways to use this guide**
-> - **With Microsoft Scout:** paste the [context block and readiness prompt](#with-microsoft-scout) below. Scout does a read-only check of your tenant and subscription and tells you what is missing.
+> - **With an AI agent of your choice (such as Microsoft Scout):** paste the [context block and readiness prompt](#with-an-ai-agent) below. The agent does a read-only check of your tenant and subscription and tells you what is missing.
 > - **Manually:** use the [checklist](#readiness-checklist) and the [manual checks](#manual-checks).
 > - **With Microsoft documentation:** the official pages for each prerequisite are in [Microsoft documentation](#microsoft-documentation-for-this-guide).
 
@@ -49,7 +49,7 @@ Commercial terms stay with your Microsoft account team. Licensing changes, so co
 | Node.js LTS | Current LTS | GSA client demo agent and Claude Code guides |
 | VS Code with GitHub Copilot | Current | GSA MCP firewall demo (agent mode) |
 | AWS CLI, `kubectl`, `eksctl` | Installed by the LangGraph guide's `setup-device.ps1` | LangGraph on EKS |
-| Microsoft Scout (optional) | Current | Every `PROMPTS.md` |
+| An AI agent of your choice, such as Microsoft Scout (optional) | Current | Every `PROMPTS.md` |
 
 Docker, WSL and Linux knowledge are not needed.
 
@@ -103,9 +103,9 @@ Quota: if an App Service plan creation later fails with a quota error, try anoth
 
 ---
 
-## With Microsoft Scout
+## With an AI agent
 
-Paste this once at the start of a new Scout chat, then the readiness prompt.
+Paste this once at the start of a new chat with your AI agent (Microsoft Scout, or any agent that can run commands and use a browser), then the readiness prompt.
 
 ```text
 I am preparing to build and evaluate Microsoft Agent 365 in a dev/test tenant using the Customer_Eval_Build repository

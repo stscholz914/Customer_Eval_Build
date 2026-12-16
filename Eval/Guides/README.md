@@ -1,6 +1,6 @@
 # Evaluation guides
 
-Hands-on guides for running the 30-day Microsoft Agent 365 evaluation in a dev/test tenant with synthetic data. Each guide covers one use case or activity and has the same layout: prerequisites, three ways to do it (with Microsoft Scout, manually, or from Microsoft documentation), the evidence to capture, pass and fail guidance, and known limits. Several of the features involved are Preview, so names, screens and behavior can change.
+Hands-on guides for running the 30-day Microsoft Agent 365 evaluation in a dev/test tenant with synthetic data. Each guide covers one use case or activity and has the same layout: prerequisites, three ways to do it (with an AI agent of your choice such as Microsoft Scout, manually, or from Microsoft documentation), the evidence to capture, pass and fail guidance, and known limits. Several of the features involved are Preview, so names, screens and behavior can change.
 
 The plan these guides support is in [30-Day-Plan](../30-Day-Plan/README.md). Record results in the [Scorecard](../Templates/Scorecard.md).
 
@@ -44,5 +44,5 @@ If the Optional track is skipped, mark SC-1, SC-2, SC-3, SC-9 and SC-11 "Not in 
 - Dev/test tenant only. No production data or tenants.
 - Synthetic data only.
 - Targets are proposals. Agree them with your owners at kickoff and at the gates.
-- Stop and confirm before any sign-in, consent, permission grant, cost or deletion, whether you work manually or with Scout.
+- Stop and confirm before any sign-in, consent, permission grant, cost or deletion, whether you work manually or with an AI agent.
 - Mark anything you cannot confirm as Open and ask Microsoft in writing.

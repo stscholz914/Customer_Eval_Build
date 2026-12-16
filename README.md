@@ -6,7 +6,7 @@ Build and evaluate **Microsoft Agent 365** in a dev/test tenant. This repository
 - **Evaluation:** a 30-day plan, step-by-step guides for each use case and gate, and templates for the scorecard and readout. The core evaluation reads Agent 365 natively in the Microsoft portals.
 - **Optional track, Ingesting Agent 365 data:** a landing zone that receives all five Agent 365 data planes into a place you own, with a live viewer, correlation and an approval-gated action broker. Build it only if Agent 365 information must flow into your own platforms.
 
-Every guide comes with the source files it needs (scripts, config examples, sample data), **prompts for Microsoft Scout** so an AI agent can do the work while you approve the sign-ins, **manual instructions** you can follow yourself, and **links to the Microsoft documentation** behind each step.
+Every guide comes with the source files it needs (scripts, config examples, sample data), **copy-paste prompts for an AI agent of your choice** (such as Microsoft Scout) so the agent can do the work while you approve the sign-ins, **manual instructions** you can follow yourself, and **links to the Microsoft documentation** behind each step.
 
 > Use a dev/test tenant and synthetic data only. These are evaluation aids, not production guidance. Several features are in Preview, so names, tables and requirements can change.
 
@@ -40,18 +40,18 @@ Start the long-lead items on Day 1: Purview labels can take up to a day to propa
 
 ## Three ways to use this repository
 
-**1. With Microsoft Scout (the easy way).** Every guide has a `PROMPTS.md` next to it: copy-paste prompts for **Microsoft Scout** (or any AI agent that can run commands and use a browser) so it does the work while you approve the sign-ins.
+**1. With an AI agent of your choice (the easy way).** Every guide has a `PROMPTS.md` next to it: copy-paste prompts for any AI agent that can run commands and use a browser, such as Microsoft Scout, so it does the work while you approve the sign-ins. The prompts are plain instructions, so you are not tied to one product: use the agent you already have and are approved to use.
 
-1. Get this repository onto the machine Scout runs on (clone it, or download the ZIP) so Scout can read the guides and the scripts the prompts refer to.
+1. Get this repository onto the machine your agent runs on (clone it, or download the ZIP) so the agent can read the guides and the scripts the prompts refer to.
 2. Open the `PROMPTS.md` for your guide. Replace every placeholder (`<ANGLE_BRACKETS>` or `[BRACKETS]`) with your own values.
-3. Paste the context block or one-shot prompt into a new Scout chat. Use the stage prompts to go one stage at a time, or to repeat a single stage later.
-4. Stay in the loop for **sign-ins, MFA approvals, the Defender portal step**, and anything that grants a permission, costs money or deletes. The prompts tell Scout to stop and ask.
+3. Paste the context block or one-shot prompt into a new chat with your agent. Use the stage prompts to go one stage at a time, or to repeat a single stage later.
+4. Stay in the loop for **sign-ins, MFA approvals, the Defender portal step**, and anything that grants a permission, costs money or deletes. The prompts tell the agent to stop and ask.
 
 **2. Manually.** Every guide has a `README.md` with prerequisites, numbered steps, the expected result of each step and a troubleshooting table. Replace every `<PLACEHOLDER>` with your own values, follow the Parts in order and use the verification steps to check each one worked before moving on.
 
 **3. With Microsoft documentation.** Every guide lists the Microsoft Learn pages behind its steps at the top. Start with the [Microsoft Agent 365 overview](https://learn.microsoft.com/en-us/microsoft-agent-365/overview) and [Preview Agent 365 features through the Frontier program](https://learn.microsoft.com/en-us/microsoft-agent-365/frontier).
 
-**Ground rules:** use a dev/test tenant, never paste secrets into the chat, and ask Scout to show real command output as evidence.
+**Ground rules:** use a dev/test tenant, never paste secrets into the chat, and ask your agent to show real command output as evidence.
 
 ---
 

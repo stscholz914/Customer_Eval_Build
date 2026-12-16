@@ -1,4 +1,4 @@
-# Build it with Scout: copy-paste prompts
+# Build it with an AI agent: copy-paste prompts
 
 These prompts let an AI agent such as **Microsoft Scout** (or any agent that can run commands and drive a browser) do the work in [`README.md`](README.md) for you: upgrading the local stub model so Claude Code can call the demo MCP server, registering the server, running the script agent, and proving that Global Secure Access allows three tools and blocks the PII export. You stay in charge of the things only a human can do: **signing in, approving MFA, passkey or device-code prompts, and confirming anything that changes the VM, the tenant or GSA.**
 
