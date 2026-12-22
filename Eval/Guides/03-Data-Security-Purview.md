@@ -93,6 +93,23 @@ and say where to find the matching entry in Purview Activity explorer. Finish wi
 - [Connect to Security and Compliance PowerShell](https://learn.microsoft.com/en-us/powershell/exchange/connect-to-scc-powershell)
 - [New-DlpComplianceRule](https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/new-dlpcompliancerule)
 
+## New: DLP for local AI agents (Preview)
+
+Since this guide was written, Purview added a DLP location for **local AI agents** (Claude Code, Claude Desktop, GitHub Copilot CLI, the GitHub Copilot app, and the Visual Studio Code extensions for GitHub Copilot and Claude Code), separate from the Microsoft 365 Copilot location above. Before building a new policy, check **Data Loss Prevention > Policies** for two Microsoft-provided policies that may already exist in your tenant: `Agent 365 - Prevent Copilot from processing sensitive content` and `Agent 365 - Prevent email of sensitive data`. Neither was created by this kit; they appear to ship as defaults once Agent 365 is active.
+
+To add your own policy for local agents:
+
+1. **Data Loss Prevention > Policies > Create policy > Enterprise applications & devices > Custom policy.**
+2. Name the policy and step through Admin units (skip, or scope as needed).
+3. On **Locations**, turn on **Agents (Preview)**, then select **Choose agent coverage**. Pick **Agent categories** (applies to a category of local agent; at the time of writing only *All local agents running on user devices* existed) or **Specific agents** (by name or ID).
+4. Create a rule: add a `Content contains` condition with the sensitive info type(s) you want to detect (for example `All Credential Types`, to match the Ignite announcement's example of a developer pasting a credential into a prompt).
+5. Under **Activity**, select from `Processing prompts`, `Invoking tool/MCP servers`, and `Responding tool/MCP servers`. Scope the MCP activities to *All MCP servers/tools* or specific ones.
+6. Choose an action (`Restrict processing` or `Audit only`) and leave **Run the policy in simulation mode** selected until you are ready to enforce it.
+
+The reference tenant now has a policy built exactly this way, `Eval - DLP for Local AI Agents (Preview)`, matching on `All Credential Types` across all three activities, in `Audit only` mode, in simulation. See [Guide 07](07-Whats-New-Ignite-2026.md) for the full finding.
+
+Learn more: [Microsoft Purview enables developers with strong data security across AI apps and agents](https://techcommunity.microsoft.com/blog/microsoft-security-blog/microsoft-purview-enables-developers-with-strong-data-security-across-ai-apps-an/4524626).
+
 ## The nine test prompts
 
 All values are synthetic. Run the prompts in order. Expected results below are for the policy in `Enable` mode. In test mode expect Copilot to answer and the detections to appear in Activity explorer, but confirm this in your tenant (Open).

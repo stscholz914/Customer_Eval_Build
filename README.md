@@ -70,4 +70,4 @@ Start the long-lead items on Day 1: Purview labels can take up to a day to propa
 
 [MIT](LICENSE). Use, copy and adapt freely.
 
-*Last updated 15 December 2026.*
+*Last updated 22 December 2026.* See [Guide 07](Eval/Guides/07-Whats-New-Ignite-2026.md) for what changed at Microsoft Ignite 2026 and what was re-verified in the reference tenant since the 15 December update.
