@@ -23,6 +23,7 @@ If the Optional track is skipped, mark SC-1, SC-2, SC-3, SC-9 and SC-11 "Not in 
 | [04 Gate reviews](04-Gate-Reviews.md) | Core and Optional track checklists | All | Gate 1: native visibility (Optional track: SC-1, SC-2). Gate 2: SC-4 to SC-6, SC-15. Gate 3: SC-7, SC-8, SC-10, SC-16 (Optional track: SC-9) | 6 to 7, 13 to 14, 21 | Guides 01 to 03 (Guide 06 for the Optional track) |
 | [05 Scorecard and readout](05-Scorecard-and-Readout.md) | Core (Optional track rows only if run) | All | SC-1 to SC-16, directly SC-12 to SC-14 (Core) and SC-11 (Optional track) | 24 to 30 | Guides 01 to 04, tear-down sections of the Setup and Ingesting guides that were built |
 | [06 (optional) Control plane integration](06-Optional-Control-Plane-Integration.md) | Optional track | 4: Agent 365 with your own control plane | SC-1, SC-2, SC-3, SC-9, SC-11 | 1 to 7, 13 to 14, 18, 22 to 26 | [Data planes reference](../../Ingesting_Agent365_Data/data-planes-reference/README.md), [Plane 2 build](../../Ingesting_Agent365_Data/plane-2-observability-build/README.md), [Reference Control Plane](../../Ingesting_Agent365_Data/reference-control-plane/README.md), [LangGraph guide](../../Setup/langgraph-agent365-kubernetes-demo/README.md), [Defender guide](../../Setup/claude-code-defender-demo/README.md) |
+| [07 What changed at Ignite 2026](07-Whats-New-Ignite-2026.md) | Cross-cutting update, read alongside 01 to 03 | All | No new criteria; updates evidence for SC-4, SC-5, SC-7, SC-8, SC-10 | Any time after Gate 1 | Guides 01 to 03, [Claude Code and Defender guide](../../Setup/claude-code-defender-demo/README.md) |
 
 ## Templates
 
@@ -36,8 +37,9 @@ If the Optional track is skipped, mark SC-1, SC-2, SC-3, SC-9 and SC-11 "Not in 
 
 1. Build the environments in the order given in the [Setup index](../../Setup/README.md). The Reference Control Plane and observability builds in the [Ingesting Agent 365 data index](../../Ingesting_Agent365_Data/README.md) are needed only for the Optional track.
 2. Core path: run guides 01 to 03 as the plan weeks reach them, and hold the gates with guide 04 using the Core checklists. At Gate 1, confirm the first agent is visible natively in each Microsoft portal.
-3. Close the Core path with guide 05 (scorecard and readout) and tear down only what was built.
-4. Optional extra: if the evaluation must also prove that Agent 365 information flows into your own platforms, run [guide 06 (optional)](06-Optional-Control-Plane-Integration.md). It needs the landing zone, so start it early (it covers plan days 1 to 7 and later), add the Optional track sections of guides 01 and 02, and use the Optional track checklists in guide 04. Score its five criteria in guide 05. If it is not run, mark them Not in scope.
+3. Before Gate 3 or the readout, read [guide 07](07-Whats-New-Ignite-2026.md) once: it covers what changed in Agent 365, Entra, Defender and Purview since this kit was last updated, and what was actually re-verified in the reference tenant, so you are not scoring against a stale feature list.
+4. Close the Core path with guide 05 (scorecard and readout) and tear down only what was built.
+5. Optional extra: if the evaluation must also prove that Agent 365 information flows into your own platforms, run [guide 06 (optional)](06-Optional-Control-Plane-Integration.md). It needs the landing zone, so start it early (it covers plan days 1 to 7 and later), add the Optional track sections of guides 01 and 02, and use the Optional track checklists in guide 04. Score its five criteria in guide 05. If it is not run, mark them Not in scope.
 
 ## Ground rules
 
